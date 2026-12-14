@@ -13,7 +13,9 @@ service cloud.firestore {
     }
 
     function isVerifiedUser() {
-      return isSignedIn() && request.auth.token.email_verified == true;
+      return isSignedIn()
+        && ('email_verified' in request.auth.token)
+        && request.auth.token.email_verified == true;
     }
 
     function isOwner(userId) {
@@ -23,7 +25,11 @@ service cloud.firestore {
     function isAdmin() {
       return isVerifiedUser() && (
         exists(/databases/$(database)/documents/admins/$(request.auth.uid)) ||
-        request.auth.token.email == 'workingeveryday93@gmail.com'
+        (
+          ('email' in request.auth.token)
+          && request.auth.token.email is string
+          && request.auth.token.email.lower() == 'workingeveryday93@gmail.com'
+        )
       );
     }
 
