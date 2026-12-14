@@ -37,10 +37,10 @@ export const PrinterControlBlock: React.FC<PrinterControlBlockProps> = ({
   return (
     <div className="p-5">
       <div className="flex items-center justify-between gap-2">
-        <h2 className="text-sm font-bold tracking-tight text-neutral-900">
+        <h2 className="text-sm font-bold tracking-tight text-[#0A2A6B]">
           Printer iWare &amp; PDF
         </h2>
-        <span className="font-mono text-xs font-semibold text-[#8F6D0F] tabular-nums">
+        <span className="font-mono text-xs font-semibold text-[#1E4ED8] tabular-nums">
           {printerSize === 'A4' ? 'A4' : `${printerSize}mm`}
         </span>
       </div>
@@ -48,7 +48,7 @@ export const PrinterControlBlock: React.FC<PrinterControlBlockProps> = ({
       <div className="mt-3 flex flex-col gap-2.5">
         <label
           htmlFor="printer-size-select"
-          className="block text-xs font-medium text-neutral-600"
+          className="block text-xs font-medium text-[#0A2A6B]/75"
         >
           Ukuran kertas printer
         </label>
@@ -56,7 +56,7 @@ export const PrinterControlBlock: React.FC<PrinterControlBlockProps> = ({
           id="printer-size-select"
           value={printerSize}
           onChange={(e) => onChangePrinterSize(e.target.value as PrinterSize)}
-          className="h-11 w-full rounded-lg border border-neutral-300 bg-white px-3 text-xs font-semibold text-neutral-900 outline-none transition-colors focus:border-[#8F6D0F]"
+          className="h-11 w-full rounded-lg border border-[#2563EB] bg-white px-3 text-xs font-semibold text-[#0A2A6B] outline-none transition-colors focus:border-[#0A2A6B]"
         >
           <option value="80">iWare 80mm (Thermal)</option>
           <option value="58">iWare 58mm (Mini)</option>
@@ -73,10 +73,10 @@ export const PrinterControlBlock: React.FC<PrinterControlBlockProps> = ({
               className={`flex min-h-[42px] w-full items-center justify-center gap-2 rounded-lg px-4 py-2 text-xs font-semibold transition-colors disabled:opacity-60 whitespace-nowrap ${
                 idx === 0
                   ? 'bg-[#DC2626] text-white hover:bg-[#B91C1C]'
-                  : 'border border-red-200 bg-red-50/60 text-red-900 hover:bg-red-100/70'
+                  : 'border border-[#2563EB]/40 bg-[#EAF0FF]/60 text-[#0A2A6B] hover:bg-[#EAF0FF]'
               }`}
             >
-              <FileDown className="h-4 w-4" />
+              <FileDown className={`h-4 w-4 ${idx === 0 ? 'text-white' : 'text-[#DC2626]'}`} />
               {exportingKind === kind
                 ? PDF_LABELS[kind].busy
                 : PDF_LABELS[kind].idle}
@@ -86,9 +86,9 @@ export const PrinterControlBlock: React.FC<PrinterControlBlockProps> = ({
           <button
             type="button"
             onClick={onPrintDirect}
-            className="flex min-h-[42px] w-full items-center justify-center gap-2 rounded-lg border border-neutral-300 bg-white px-4 py-2 text-xs font-semibold text-neutral-900 transition-colors hover:bg-neutral-50 whitespace-nowrap"
+            className="flex min-h-[42px] w-full items-center justify-center gap-2 rounded-lg border border-[#2563EB] bg-white px-4 py-2 text-xs font-semibold text-[#0A2A6B] transition-colors hover:bg-[#EAF0FF] whitespace-nowrap"
           >
-            <Printer className="h-3.5 w-3.5 text-neutral-700" />
+            <Printer className="h-3.5 w-3.5 text-[#1E4ED8]" />
             Print Langsung
           </button>
         </div>

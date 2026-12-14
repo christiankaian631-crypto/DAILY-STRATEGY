@@ -51,12 +51,12 @@ export const RosterSheetPaper: React.FC<RosterSheetPaperProps> = ({
     <div className="print-sheet-wrapper w-full">
       <div
         ref={paperRef}
-        className="print-paper mx-auto w-full max-w-[780px] border-2 border-black bg-white shadow-[0_1px_3px_rgba(0,0,0,0.06)]"
+        className="print-paper mx-auto w-full max-w-[780px] border-2 border-[#0A2A6B] bg-white shadow-[0_1px_4px_rgba(10,42,107,0.1)]"
       >
         {/* Sheet Header */}
-        <div className="border-b-2 border-black px-4 pt-4 pb-3 text-center">
+        <div className="border-b-2 border-[#0A2A6B] bg-[linear-gradient(135deg,#0A2A6B_0%,#1E4ED8_55%,#2563EB_100%)] px-4 pt-4 pb-3 text-center text-white">
           <div className="inline-flex flex-col items-center">
-            <div className="font-sans text-[44px] leading-none font-black tracking-[-0.03em] text-black sm:text-[50px]">
+            <div className="font-sans text-[44px] leading-none font-black tracking-[-0.03em] text-white sm:text-[50px]">
               JUST<span className="text-[#C9A227]">US</span>
             </div>
             <div className="mt-0.5 self-end pr-0.5 text-[10px] font-extrabold tracking-[0.42em] text-[#C9A227]">
@@ -71,22 +71,22 @@ export const RosterSheetPaper: React.FC<RosterSheetPaperProps> = ({
               value={sheet.outletName}
               onChange={(e) => onUpdateOutletName(e.target.value)}
               onBlur={(e) => onUpdateOutletName(e.target.value.toUpperCase())}
-              className="w-full bg-transparent text-center text-[17px] font-extrabold tracking-[0.02em] text-black uppercase outline-none focus:bg-[#FAF7EC] sm:text-[19px]"
+              className="w-full bg-transparent text-center text-[17px] font-extrabold tracking-[0.02em] text-white uppercase outline-none focus:bg-white/15 sm:text-[19px]"
             />
           </div>
-          <h2 className="mt-0.5 text-[17px] font-extrabold tracking-[0.02em] text-black uppercase sm:text-[19px]">
+          <h2 className="mt-0.5 text-[17px] font-extrabold tracking-[0.02em] text-white uppercase sm:text-[19px]">
             MAN POWER STRATEGY
           </h2>
         </div>
 
         {/* Date Row */}
-        <div className="border-b border-black px-3 py-2.5 text-center">
+        <div className="print-dark-text border-b border-[#0A2A6B] bg-[#EAF0FF] px-3 py-2.5 text-center">
           <input
             type="text"
             aria-label="Tanggal Strategi Man Power"
             value={sheet.dateLabel}
             onChange={(e) => onUpdateDateLabel(e.target.value)}
-            className="w-full max-w-[420px] bg-transparent text-center text-[15px] font-extrabold text-black outline-none focus:bg-[#FAF7EC] sm:text-[16px]"
+            className="w-full max-w-[420px] bg-transparent text-center text-[15px] font-extrabold text-[#0A2A6B] outline-none focus:bg-white sm:text-[16px]"
           />
         </div>
 
@@ -114,12 +114,12 @@ export const RosterSheetPaper: React.FC<RosterSheetPaperProps> = ({
                     <tr
                       key={row.id}
                       className={`group transition-colors ${
-                        isHighlighted ? 'bg-[#FAF7EC]' : 'bg-white'
+                        isHighlighted ? 'bg-[#C9A227]/20' : 'bg-[#EAF0FF]'
                       }`}
                     >
                       <td
                         colSpan={3}
-                        className="border border-black px-2 py-2 text-center align-middle"
+                        className="border border-[#0A2A6B] px-2 py-2 text-center align-middle"
                       >
                         <input
                           type="text"
@@ -131,11 +131,11 @@ export const RosterSheetPaper: React.FC<RosterSheetPaperProps> = ({
                           onBlur={(e) =>
                             handleUppercaseBlur(row, 'staffName', e.target.value)
                           }
-                          className="w-full bg-transparent text-center text-[13px] font-extrabold tracking-[0.04em] text-black uppercase outline-none focus:bg-[#FAF7EC]"
+                          className="w-full bg-transparent text-center text-[13px] font-extrabold tracking-[0.04em] text-[#0A2A6B] uppercase outline-none focus:bg-white"
                         />
                       </td>
                       {editStructureMode && (
-                        <td className="no-print border border-black bg-[#FAF9F6] px-1.5 py-1 text-center align-middle">
+                        <td className="no-print border border-[#0A2A6B] bg-[#EAF0FF]/70 px-1.5 py-1 text-center align-middle">
                           <RowStructureActions
                             isFirst={isFirst}
                             isLast={isLast}
@@ -153,17 +153,17 @@ export const RosterSheetPaper: React.FC<RosterSheetPaperProps> = ({
                 if (row.type === 'empty') {
                   return (
                     <tr key={row.id} className="bg-white">
-                      <td className="h-[28px] border border-black px-2 py-1 align-middle">
+                      <td className="h-[28px] border border-[#0A2A6B] px-2 py-1 align-middle">
                         {editStructureMode && (
-                          <span className="no-print block text-[11px] font-medium text-neutral-400">
+                          <span className="no-print block text-[11px] font-medium text-[#1E4ED8]/60">
                             Baris spasi
                           </span>
                         )}
                       </td>
-                      <td className="h-[28px] border border-black px-2 py-1 align-middle" />
-                      <td className="h-[28px] border border-black px-2 py-1 align-middle" />
+                      <td className="h-[28px] border border-[#0A2A6B] px-2 py-1 align-middle" />
+                      <td className="h-[28px] border border-[#0A2A6B] px-2 py-1 align-middle" />
                       {editStructureMode && (
-                        <td className="no-print border border-black bg-[#FAF9F6] px-1.5 py-1 text-center align-middle">
+                        <td className="no-print border border-[#0A2A6B] bg-[#EAF0FF]/60 px-1.5 py-1 text-center align-middle">
                           <RowStructureActions
                             isFirst={isFirst}
                             isLast={isLast}
@@ -179,6 +179,7 @@ export const RosterSheetPaper: React.FC<RosterSheetPaperProps> = ({
                 }
 
                 const isVacant = row.staffName.trim() === '';
+                const isOffShift = row.shiftCode.trim().toUpperCase() === 'OFF';
 
                 return (
                   <tr
@@ -186,10 +187,10 @@ export const RosterSheetPaper: React.FC<RosterSheetPaperProps> = ({
                     className={`transition-colors ${
                       isHighlighted
                         ? 'bg-[#C9A227]/15'
-                        : 'bg-white hover:bg-[#FAF9F5]'
+                        : 'bg-white hover:bg-[#EAF0FF]/45'
                     }`}
                   >
-                    <td className="border border-black px-2 py-2 align-middle">
+                    <td className="border border-[#0A2A6B] px-2 py-2 align-middle">
                       <input
                         type="text"
                         aria-label={`Posisi baris ${index + 1}`}
@@ -200,12 +201,12 @@ export const RosterSheetPaper: React.FC<RosterSheetPaperProps> = ({
                         onBlur={(e) =>
                           handleUppercaseBlur(row, 'position', e.target.value)
                         }
-                        className="w-full bg-transparent text-left text-[12.5px] font-bold text-black uppercase outline-none focus:bg-[#FAF7EC] sm:text-[13px]"
+                        className="w-full bg-transparent text-left text-[12.5px] font-bold text-[#0A2A6B] uppercase outline-none focus:bg-[#EAF0FF] sm:text-[13px]"
                       />
                     </td>
                     <td
-                      className={`border border-black px-2 py-2 align-middle ${
-                        isVacant ? 'bg-amber-50/40 print:bg-transparent' : ''
+                      className={`border border-[#0A2A6B] px-2 py-2 align-middle ${
+                        isVacant ? 'bg-[#FEF9C3]/45 print:bg-transparent' : ''
                       }`}
                     >
                       <input
@@ -222,17 +223,19 @@ export const RosterSheetPaper: React.FC<RosterSheetPaperProps> = ({
                         onBlur={(e) =>
                           handleUppercaseBlur(row, 'staffName', e.target.value)
                         }
-                        className="w-full bg-transparent text-center text-[12.5px] font-bold text-black uppercase placeholder:text-neutral-300 outline-none focus:bg-[#FAF7EC] print:placeholder:text-transparent sm:text-[13px]"
+                        className="w-full bg-transparent text-center text-[12.5px] font-bold text-[#0A2A6B] uppercase placeholder:text-[#2563EB]/30 outline-none focus:bg-[#EAF0FF] print:placeholder:text-transparent sm:text-[13px]"
                       />
                     </td>
-                    <td className="border border-black px-1.5 py-2 align-middle">
+                    <td className="border border-[#0A2A6B] px-1.5 py-2 align-middle">
                       <select
                         aria-label={`Kode shift untuk ${row.position || `baris ${index + 1}`}`}
                         value={row.shiftCode.trim().toUpperCase()}
                         onChange={(e) =>
                           onUpdateRowField(row.id, 'shiftCode', e.target.value)
                         }
-                        className="w-full cursor-pointer bg-transparent text-center font-mono text-[12px] font-bold text-black uppercase tabular-nums outline-none focus:bg-[#FAF7EC] sm:text-[13px]"
+                        className={`w-full cursor-pointer bg-transparent text-center font-mono text-[12px] font-extrabold uppercase tabular-nums outline-none focus:bg-[#EAF0FF] sm:text-[13px] ${
+                          isOffShift ? 'text-[#DC2626]' : 'text-[#0A2A6B]'
+                        }`}
                       >
                         <option value="">-</option>
                         {DAFTAR_SHIFT.map((code) => (
@@ -251,7 +254,7 @@ export const RosterSheetPaper: React.FC<RosterSheetPaperProps> = ({
                       </select>
                     </td>
                     {editStructureMode && (
-                      <td className="no-print border border-black bg-[#FAF9F6] px-1.5 py-1 text-center align-middle">
+                      <td className="no-print border border-[#0A2A6B] bg-[#EAF0FF]/60 px-1.5 py-1 text-center align-middle">
                         <RowStructureActions
                           isFirst={isFirst}
                           isLast={isLast}
@@ -270,8 +273,8 @@ export const RosterSheetPaper: React.FC<RosterSheetPaperProps> = ({
         </div>
 
         {/* Sheet screen note */}
-        <div className="no-print border-t border-neutral-200 bg-[#FAF9F6] px-4 py-2.5 text-center text-xs text-neutral-600">
-          Shift baru: <strong className="font-semibold text-neutral-900">M74, M85, M96, M10, M1, M12, M13, M14, P, OFF</strong> · Pilih Shift di sini → Skema Break otomatis berubah
+        <div className="no-print border-t border-[#2563EB]/25 bg-[#EAF0FF]/70 px-4 py-2.5 text-center text-xs text-[#0A2A6B]/80">
+          Shift baru: <strong className="font-semibold text-[#0A2A6B]">M74, M85, M96, M10, M1, M12, M13, M14, P, OFF</strong> · Pilih Shift di sini → Skema Break otomatis berubah
         </div>
       </div>
     </div>
@@ -302,7 +305,7 @@ const RowStructureActions: React.FC<RowStructureActionsProps> = ({
         title="Pindah ke atas"
         disabled={isFirst}
         onClick={onMoveUp}
-        className="flex h-7 w-6 items-center justify-center rounded text-neutral-600 transition-colors hover:bg-neutral-200 hover:text-black disabled:opacity-25"
+        className="flex h-7 w-6 items-center justify-center rounded text-[#0A2A6B]/75 transition-colors hover:bg-[#EAF0FF] hover:text-[#0A2A6B] disabled:opacity-25"
       >
         <ArrowUp className="h-3.5 w-3.5" />
       </button>
@@ -311,7 +314,7 @@ const RowStructureActions: React.FC<RowStructureActionsProps> = ({
         title="Pindah ke bawah"
         disabled={isLast}
         onClick={onMoveDown}
-        className="flex h-7 w-6 items-center justify-center rounded text-neutral-600 transition-colors hover:bg-neutral-200 hover:text-black disabled:opacity-25"
+        className="flex h-7 w-6 items-center justify-center rounded text-[#0A2A6B]/75 transition-colors hover:bg-[#EAF0FF] hover:text-[#0A2A6B] disabled:opacity-25"
       >
         <ArrowDown className="h-3.5 w-3.5" />
       </button>
@@ -319,7 +322,7 @@ const RowStructureActions: React.FC<RowStructureActionsProps> = ({
         type="button"
         title="Tambah baris di bawah"
         onClick={onInsertAfter}
-        className="flex h-7 w-6 items-center justify-center rounded text-neutral-600 transition-colors hover:bg-neutral-200 hover:text-black"
+        className="flex h-7 w-6 items-center justify-center rounded text-[#0A2A6B]/75 transition-colors hover:bg-[#EAF0FF] hover:text-[#0A2A6B]"
       >
         <Plus className="h-3.5 w-3.5" />
       </button>
@@ -327,7 +330,7 @@ const RowStructureActions: React.FC<RowStructureActionsProps> = ({
         type="button"
         title="Hapus baris"
         onClick={onDelete}
-        className="flex h-7 w-6 items-center justify-center rounded text-red-700 transition-colors hover:bg-red-50"
+        className="flex h-7 w-6 items-center justify-center rounded text-[#DC2626] transition-colors hover:bg-red-50"
       >
         <Trash2 className="h-3.5 w-3.5" />
       </button>

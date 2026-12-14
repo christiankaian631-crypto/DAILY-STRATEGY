@@ -62,7 +62,7 @@ export const RosterSidebar: React.FC<RosterSidebarProps> = ({
 
   return (
     <aside className="no-print flex flex-col gap-5">
-      <div className="rounded-xl border border-neutral-200 bg-white">
+      <div className="rounded-xl border border-[#2563EB]/30 bg-white shadow-xs">
         {/* Section 0: Printer iWare & PDF */}
         <PrinterControlBlock
           printerSize={printerSize}
@@ -73,18 +73,18 @@ export const RosterSidebar: React.FC<RosterSidebarProps> = ({
           onPrintDirect={onPrintDirect}
         />
 
-        <hr className="border-neutral-200" />
+        <hr className="border-[#EAF0FF]" />
 
         {/* Section 0b: Auto Break & Ekspor CSV */}
         <div className="p-5">
-          <h2 className="text-sm font-bold tracking-tight text-neutral-900">
+          <h2 className="text-sm font-bold tracking-tight text-[#0A2A6B]">
             Auto Break &amp; Ekspor CSV
           </h2>
           <div className="mt-3 flex flex-col gap-2">
             <button
               type="button"
               onClick={onOpenBreakAuto}
-              className="flex min-h-[42px] w-full items-center justify-center gap-2 rounded-lg bg-[#C9A227] px-4 py-2 text-xs font-bold text-black transition-colors hover:bg-[#B48F1E] whitespace-nowrap"
+              className="flex min-h-[42px] w-full items-center justify-center gap-2 rounded-lg bg-[#C9A227] px-4 py-2 text-xs font-bold text-white transition-colors hover:bg-[#B48F1E] whitespace-nowrap"
             >
               <Clock className="h-4 w-4" />
               Lihat Skema Break (Auto)
@@ -100,15 +100,15 @@ export const RosterSidebar: React.FC<RosterSidebarProps> = ({
             <button
               type="button"
               onClick={onDownloadManPowerTemplate}
-              className="flex min-h-[40px] w-full items-center justify-center gap-2 rounded-lg border border-[#C9A227] bg-[#FAF7EC] px-4 py-2 text-xs font-semibold text-neutral-900 transition-colors hover:bg-[#F4ECCD] whitespace-nowrap"
+              className="flex min-h-[40px] w-full items-center justify-center gap-2 rounded-lg border border-[#2563EB] bg-white px-4 py-2 text-xs font-semibold text-[#0A2A6B] transition-colors hover:bg-[#EAF0FF] whitespace-nowrap"
             >
-              <Download className="h-4 w-4 text-[#8F6D0F]" />
+              <Download className="h-4 w-4 text-[#C9A227]" />
               Template Kosong Man Power
             </button>
           </div>
         </div>
 
-        <hr className="border-neutral-200" />
+        <hr className="border-[#EAF0FF]" />
 
         {/* Section 1: Date & Archive */}
         <DateArchiveBlock
@@ -120,35 +120,35 @@ export const RosterSidebar: React.FC<RosterSidebarProps> = ({
           onDeleteSavedSheet={onDeleteSavedSheet}
         />
 
-        <hr className="border-neutral-200" />
+        <hr className="border-[#EAF0FF]" />
 
         {/* Section 2: Staffing & Shift Summary */}
         <div className="p-5">
           <div className="flex items-center justify-between gap-3">
-            <h2 className="text-sm font-bold tracking-tight text-neutral-900">
+            <h2 className="text-sm font-bold tracking-tight text-[#0A2A6B]">
               Ringkasan Kehadiran
             </h2>
-            <span className="font-mono text-xs font-semibold text-[#8F6D0F] tabular-nums">
+            <span className="font-mono text-xs font-semibold text-[#1E4ED8] tabular-nums">
               {summary.filledSlots}/{summary.activeSlots} posisi terisi
             </span>
           </div>
 
-          <dl className="mt-3 grid grid-cols-3 gap-3 border-b border-neutral-100 pb-4">
+          <dl className="mt-3 grid grid-cols-3 gap-3 border-b border-[#EAF0FF] pb-4">
             <div>
-              <dt className="text-[11px] font-medium text-neutral-500">Posisi Aktif</dt>
-              <dd className="mt-0.5 font-mono text-lg font-bold text-neutral-900 tabular-nums">
+              <dt className="text-[11px] font-medium text-[#0A2A6B]/65">Posisi Aktif</dt>
+              <dd className="mt-0.5 font-mono text-lg font-bold text-[#0A2A6B] tabular-nums">
                 {summary.activeSlots}
               </dd>
             </div>
             <div>
-              <dt className="text-[11px] font-medium text-neutral-500">Kru Bertugas</dt>
-              <dd className="mt-0.5 font-mono text-lg font-bold text-neutral-900 tabular-nums">
+              <dt className="text-[11px] font-medium text-[#0A2A6B]/65">Kru Bertugas</dt>
+              <dd className="mt-0.5 font-mono text-lg font-bold text-[#0A2A6B] tabular-nums">
                 {summary.uniqueStaffCount}
               </dd>
             </div>
             <div>
-              <dt className="text-[11px] font-medium text-neutral-500">Kru Off</dt>
-              <dd className="mt-0.5 font-mono text-lg font-bold text-neutral-900 tabular-nums">
+              <dt className="text-[11px] font-medium text-[#0A2A6B]/65">Kru Off</dt>
+              <dd className="mt-0.5 font-mono text-lg font-bold text-[#DC2626] tabular-nums">
                 {summary.offDutyStaff.length}
               </dd>
             </div>
@@ -157,14 +157,14 @@ export const RosterSidebar: React.FC<RosterSidebarProps> = ({
           {/* Shift Filter Controls */}
           <div className="mt-4">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-medium text-neutral-600">
+              <span className="text-xs font-medium text-[#0A2A6B]/75">
                 Sorot kode shift di tabel
               </span>
               {activeShiftFilter && (
                 <button
                   type="button"
                   onClick={() => onSelectShiftFilter(null)}
-                  className="text-xs font-semibold text-[#8F6D0F] hover:underline"
+                  className="text-xs font-semibold text-[#1E4ED8] hover:underline"
                 >
                   Tampilkan semua
                 </button>
@@ -176,8 +176,8 @@ export const RosterSidebar: React.FC<RosterSidebarProps> = ({
                 onClick={() => onSelectShiftFilter(null)}
                 className={`min-h-[36px] rounded-md px-2.5 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap ${
                   activeShiftFilter === null
-                    ? 'bg-neutral-900 text-white'
-                    : 'bg-neutral-100 text-neutral-700 hover:bg-neutral-200'
+                    ? 'bg-[linear-gradient(135deg,#0A2A6B,#2563EB)] text-white'
+                    : 'bg-[#EAF0FF] text-[#0A2A6B] hover:bg-[#DBE6FF]'
                 }`}
               >
                 Semua
@@ -193,8 +193,8 @@ export const RosterSidebar: React.FC<RosterSidebarProps> = ({
                     }
                     className={`min-h-[36px] rounded-md px-2.5 py-1.5 font-mono text-xs font-semibold tabular-nums transition-colors whitespace-nowrap ${
                       isSelected
-                        ? 'bg-[#C9A227] text-black'
-                        : 'bg-neutral-100 text-neutral-700 hover:bg-neutral-200'
+                        ? 'bg-[#C9A227] text-white'
+                        : 'bg-[#EAF0FF] text-[#0A2A6B] hover:bg-[#DBE6FF]'
                     }`}
                   >
                     {item.code} · {item.count}
@@ -205,18 +205,18 @@ export const RosterSidebar: React.FC<RosterSidebarProps> = ({
           </div>
 
           {/* Vacant Positions */}
-          <div className="mt-4 border-t border-neutral-100 pt-4">
+          <div className="mt-4 border-t border-[#EAF0FF] pt-4">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-medium text-neutral-600">
+              <span className="text-xs font-medium text-[#0A2A6B]/75">
                 Posisi belum terisi
               </span>
-              <span className="font-mono text-xs font-semibold text-neutral-500 tabular-nums">
+              <span className="font-mono text-xs font-semibold text-[#1E4ED8] tabular-nums">
                 {summary.vacantRows.length}
               </span>
             </div>
 
             {summary.vacantRows.length === 0 ? (
-              <p className="mt-2 text-xs text-neutral-500">
+              <p className="mt-2 text-xs text-[#0A2A6B]/65">
                 Semua posisi aktif sudah memiliki nama petugas.
               </p>
             ) : (
@@ -226,17 +226,17 @@ export const RosterSidebar: React.FC<RosterSidebarProps> = ({
                     <button
                       type="button"
                       onClick={() => onFocusRow(vacant.id)}
-                      className="flex w-full items-center justify-between gap-2 rounded-lg border border-neutral-200 bg-[#FAF9F6] px-3 py-2 text-left transition-colors hover:border-[#C9A227] hover:bg-[#FAF7EC]"
+                      className="flex w-full items-center justify-between gap-2 rounded-lg border border-[#2563EB]/25 bg-[#EAF0FF]/55 px-3 py-2 text-left transition-colors hover:border-[#2563EB] hover:bg-[#EAF0FF]"
                     >
                       <div className="min-w-0">
-                        <div className="truncate text-xs font-bold text-neutral-900">
+                        <div className="truncate text-xs font-bold text-[#0A2A6B]">
                           {vacant.position}
                         </div>
-                        <div className="truncate text-[11px] text-neutral-500">
+                        <div className="truncate text-[11px] text-[#1E4ED8]/80">
                           {vacant.sectionName}
                         </div>
                       </div>
-                      <span className="shrink-0 text-[11px] font-semibold text-[#8F6D0F]">
+                      <span className="shrink-0 text-[11px] font-semibold text-[#1E4ED8]">
                         Isi
                       </span>
                     </button>
@@ -247,12 +247,12 @@ export const RosterSidebar: React.FC<RosterSidebarProps> = ({
           </div>
         </div>
 
-        <hr className="border-neutral-200" />
+        <hr className="border-[#EAF0FF]" />
 
         {/* Section 3: Row Structure & Reset */}
         <div className="p-5">
           <div className="flex items-center justify-between gap-2">
-            <h2 className="text-sm font-bold tracking-tight text-neutral-900">
+            <h2 className="text-sm font-bold tracking-tight text-[#0A2A6B]">
               Struktur Tabel
             </h2>
             <button
@@ -260,8 +260,8 @@ export const RosterSidebar: React.FC<RosterSidebarProps> = ({
               onClick={onToggleStructureMode}
               className={`flex min-h-[36px] items-center gap-1.5 rounded-md px-2.5 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap ${
                 editStructureMode
-                  ? 'bg-neutral-900 text-white'
-                  : 'bg-neutral-100 text-neutral-800 hover:bg-neutral-200'
+                  ? 'bg-[linear-gradient(135deg,#0A2A6B,#2563EB)] text-white'
+                  : 'bg-[#EAF0FF] text-[#0A2A6B] hover:bg-[#DBE6FF]'
               }`}
             >
               <SlidersHorizontal className="h-3.5 w-3.5" />
@@ -273,37 +273,37 @@ export const RosterSidebar: React.FC<RosterSidebarProps> = ({
             <button
               type="button"
               onClick={() => onAddRow('role')}
-              className="flex min-h-[42px] items-center justify-center gap-1 rounded-lg border border-neutral-300 bg-white px-2 py-2 text-xs font-semibold text-neutral-900 transition-colors hover:bg-neutral-50 whitespace-nowrap"
+              className="flex min-h-[42px] items-center justify-center gap-1 rounded-lg border border-[#2563EB] bg-white px-2 py-2 text-xs font-semibold text-[#0A2A6B] transition-colors hover:bg-[#EAF0FF] whitespace-nowrap"
             >
-              <Plus className="h-3.5 w-3.5" />
+              <Plus className="h-3.5 w-3.5 text-[#1E4ED8]" />
               Posisi
             </button>
             <button
               type="button"
               onClick={() => onAddRow('section')}
-              className="flex min-h-[42px] items-center justify-center gap-1 rounded-lg border border-neutral-300 bg-white px-2 py-2 text-xs font-semibold text-neutral-900 transition-colors hover:bg-neutral-50 whitespace-nowrap"
+              className="flex min-h-[42px] items-center justify-center gap-1 rounded-lg border border-[#2563EB] bg-white px-2 py-2 text-xs font-semibold text-[#0A2A6B] transition-colors hover:bg-[#EAF0FF] whitespace-nowrap"
             >
-              <Plus className="h-3.5 w-3.5" />
+              <Plus className="h-3.5 w-3.5 text-[#1E4ED8]" />
               Seksi
             </button>
             <button
               type="button"
               onClick={() => onAddRow('empty')}
-              className="flex min-h-[42px] items-center justify-center gap-1 rounded-lg border border-neutral-300 bg-white px-2 py-2 text-xs font-semibold text-neutral-900 transition-colors hover:bg-neutral-50 whitespace-nowrap"
+              className="flex min-h-[42px] items-center justify-center gap-1 rounded-lg border border-[#2563EB] bg-white px-2 py-2 text-xs font-semibold text-[#0A2A6B] transition-colors hover:bg-[#EAF0FF] whitespace-nowrap"
             >
-              <Plus className="h-3.5 w-3.5" />
+              <Plus className="h-3.5 w-3.5 text-[#1E4ED8]" />
               Spasi
             </button>
           </div>
 
-          <div className="mt-4 border-t border-neutral-100 pt-4">
+          <div className="mt-4 border-t border-[#EAF0FF] pt-4">
             {!confirmReset ? (
               <button
                 type="button"
                 onClick={() => setConfirmReset(true)}
-                className="flex min-h-[42px] w-full items-center justify-center gap-2 rounded-lg border border-neutral-300 bg-white px-4 py-2 text-xs font-semibold text-neutral-700 transition-colors hover:bg-neutral-50 hover:text-neutral-950 whitespace-nowrap"
+                className="flex min-h-[42px] w-full items-center justify-center gap-2 rounded-lg border border-[#2563EB]/50 bg-white px-4 py-2 text-xs font-semibold text-[#0A2A6B] transition-colors hover:bg-[#EAF0FF] whitespace-nowrap"
               >
-                <RotateCcw className="h-3.5 w-3.5" />
+                <RotateCcw className="h-3.5 w-3.5 text-[#1E4ED8]" />
                 Reset ke 14 Des 2026
               </button>
             ) : (
@@ -318,14 +318,14 @@ export const RosterSidebar: React.FC<RosterSidebarProps> = ({
                       onResetDefault();
                       setConfirmReset(false);
                     }}
-                    className="min-h-[38px] flex-1 rounded-md bg-red-700 px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-red-800 whitespace-nowrap"
+                    className="min-h-[38px] flex-1 rounded-md bg-[#DC2626] px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-[#B91C1C] whitespace-nowrap"
                   >
                     Ya, Reset
                   </button>
                   <button
                     type="button"
                     onClick={() => setConfirmReset(false)}
-                    className="min-h-[38px] flex-1 rounded-md border border-neutral-300 bg-white px-3 py-1.5 text-xs font-semibold text-neutral-700 transition-colors hover:bg-neutral-50 whitespace-nowrap"
+                    className="min-h-[38px] flex-1 rounded-md border border-[#2563EB]/40 bg-white px-3 py-1.5 text-xs font-semibold text-[#0A2A6B] transition-colors hover:bg-[#EAF0FF] whitespace-nowrap"
                   >
                     Batal
                   </button>

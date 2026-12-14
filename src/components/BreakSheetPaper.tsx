@@ -72,12 +72,12 @@ export const BreakSheetPaper: React.FC<BreakSheetPaperProps> = ({
     <div className="print-sheet-wrapper w-full">
       <div
         ref={paperRef}
-        className="print-paper mx-auto w-full max-w-[780px] border-2 border-black bg-white shadow-[0_1px_3px_rgba(0,0,0,0.06)]"
+        className="print-paper mx-auto w-full max-w-[780px] border-2 border-[#0A2A6B] bg-white shadow-[0_1px_4px_rgba(10,42,107,0.1)]"
       >
         {/* Sheet Header */}
-        <div className="border-b-2 border-black px-4 pt-4 pb-3 text-center">
+        <div className="border-b-2 border-[#0A2A6B] bg-[linear-gradient(135deg,#0A2A6B_0%,#1E4ED8_55%,#2563EB_100%)] px-4 pt-4 pb-3 text-center text-white">
           <div className="inline-flex flex-col items-center">
-            <div className="font-sans text-[44px] leading-none font-black tracking-[-0.03em] text-black sm:text-[50px]">
+            <div className="font-sans text-[44px] leading-none font-black tracking-[-0.03em] text-white sm:text-[50px]">
               JUST<span className="text-[#C9A227]">US</span>
             </div>
             <div className="mt-0.5 self-end pr-0.5 text-[10px] font-extrabold tracking-[0.42em] text-[#C9A227]">
@@ -85,21 +85,21 @@ export const BreakSheetPaper: React.FC<BreakSheetPaperProps> = ({
             </div>
           </div>
 
-          <h2 className="mt-2 text-[17px] font-extrabold tracking-[0.03em] text-black uppercase sm:text-[19px]">
+          <h2 className="mt-2 text-[17px] font-extrabold tracking-[0.03em] text-white uppercase sm:text-[19px]">
             {isAuto ? 'SKEMA BREAK - AUTO DARI MAN POWER' : 'SKEMA BREAK'}
           </h2>
-          <div className="mt-0.5 text-[14px] font-bold text-black sm:text-[15px]">
+          <div className="mt-0.5 text-[14px] font-bold text-white/95 sm:text-[15px]">
             {displayHeadDate}
           </div>
         </div>
 
         {/* Date Picker & Mode Bar */}
-        <div className="no-print border-b border-black bg-[#EEEEEE] px-3 py-2">
+        <div className="no-print border-b border-[#0A2A6B] bg-[#EAF0FF] px-3 py-2">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2">
               <label
                 htmlFor="break-iso-date"
-                className="text-xs font-bold text-neutral-700"
+                className="text-xs font-bold text-[#0A2A6B]"
               >
                 Tanggal:
               </label>
@@ -111,18 +111,18 @@ export const BreakSheetPaper: React.FC<BreakSheetPaperProps> = ({
                 onChange={(e) => {
                   if (e.target.value) onSwitchIsoDate(e.target.value);
                 }}
-                className="rounded border border-neutral-300 bg-white px-2.5 py-1 font-mono text-xs font-bold text-black tabular-nums outline-none focus:border-[#8F6D0F]"
+                className="rounded border border-[#2563EB] bg-white px-2.5 py-1 font-mono text-xs font-bold text-[#0A2A6B] tabular-nums outline-none focus:border-[#0A2A6B]"
               />
             </div>
 
-            <div className="inline-flex rounded-md border border-neutral-300 bg-white p-0.5">
+            <div className="inline-flex rounded-md border border-[#2563EB] bg-white p-0.5">
               <button
                 type="button"
                 onClick={() => onChangeMode('auto')}
                 className={`rounded px-2.5 py-1 text-[11px] font-bold transition-colors whitespace-nowrap ${
                   isAuto
-                    ? 'bg-neutral-900 text-white'
-                    : 'text-neutral-600 hover:text-neutral-950'
+                    ? 'bg-[linear-gradient(135deg,#0A2A6B,#2563EB)] text-white'
+                    : 'text-[#0A2A6B] hover:bg-[#EAF0FF]'
                 }`}
               >
                 Auto Man Power
@@ -132,8 +132,8 @@ export const BreakSheetPaper: React.FC<BreakSheetPaperProps> = ({
                 onClick={() => onChangeMode('manual')}
                 className={`rounded px-2.5 py-1 text-[11px] font-bold transition-colors whitespace-nowrap ${
                   !isAuto
-                    ? 'bg-neutral-900 text-white'
-                    : 'text-neutral-600 hover:text-neutral-950'
+                    ? 'bg-[linear-gradient(135deg,#0A2A6B,#2563EB)] text-white'
+                    : 'text-[#0A2A6B] hover:bg-[#EAF0FF]'
                 }`}
               >
                 Manual
@@ -167,28 +167,28 @@ export const BreakSheetPaper: React.FC<BreakSheetPaperProps> = ({
 
                 return (
                   <React.Fragment key={group}>
-                    {/* White Clean Break Group Header (No Yellow) */}
-                    <tr className="bg-white">
+                    {/* Navy Break Group Header */}
+                    <tr className="bg-[#0A2A6B]">
                       <td
                         colSpan={4}
-                        className="border-2 border-black px-2 py-2.5 text-center text-[18px] font-black tracking-[0.04em] text-black uppercase sm:text-[20px]"
+                        className="border-2 border-[#0A2A6B] px-2 py-2.5 text-center text-[18px] font-black tracking-[0.04em] text-white uppercase sm:text-[20px]"
                       >
                         {meta.label}
                       </td>
                     </tr>
 
                     {/* Column Subheaders */}
-                    <tr className="bg-[#F8F8F6]">
-                      <th className="border border-black px-2 py-1.5 text-center text-[12px] font-extrabold text-black uppercase">
+                    <tr className="bg-[#EAF0FF]">
+                      <th className="border border-[#0A2A6B] px-2 py-1.5 text-center text-[12px] font-extrabold text-[#0A2A6B] uppercase">
                         NAMA
                       </th>
-                      <th className="border border-black px-1 py-1.5 text-center text-[12px] font-extrabold text-black uppercase">
+                      <th className="border border-[#0A2A6B] px-1 py-1.5 text-center text-[12px] font-extrabold text-[#0A2A6B] uppercase">
                         OUT
                       </th>
-                      <th className="border border-black px-1 py-1.5 text-center text-[12px] font-extrabold text-black uppercase">
+                      <th className="border border-[#0A2A6B] px-1 py-1.5 text-center text-[12px] font-extrabold text-[#0A2A6B] uppercase">
                         IN
                       </th>
-                      <th className="no-print border border-black px-1 py-1.5 text-center text-[12px] font-extrabold text-black uppercase">
+                      <th className="no-print border border-[#0A2A6B] px-1 py-1.5 text-center text-[12px] font-extrabold text-[#0A2A6B] uppercase">
                         {isAuto ? 'PINDAH / AUTO' : 'AKSI'}
                       </th>
                     </tr>
@@ -197,7 +197,7 @@ export const BreakSheetPaper: React.FC<BreakSheetPaperProps> = ({
                       <tr>
                         <td
                           colSpan={4}
-                          className="border border-black px-4 py-3 text-center text-xs font-medium text-neutral-500"
+                          className="border border-[#0A2A6B] px-4 py-3 text-center text-xs font-medium text-[#1E4ED8]/75"
                         >
                           {normalizedQuery
                             ? `Tidak ada nama cocok dengan "${searchQuery}" di ${meta.label}.`
@@ -209,10 +209,10 @@ export const BreakSheetPaper: React.FC<BreakSheetPaperProps> = ({
                         return (
                           <tr
                             key={`${group}-${entry.nama || idx}-${idx}`}
-                            className="bg-white hover:bg-[#FAF9F5]"
+                            className="bg-white hover:bg-[#EAF0FF]/45"
                           >
                             {/* NAMA + SHIFT */}
-                            <td className="border border-black p-1 align-middle">
+                            <td className="border border-[#0A2A6B] p-1 align-middle">
                               <div className="flex items-center gap-1.5">
                                 <input
                                   type="text"
@@ -231,7 +231,7 @@ export const BreakSheetPaper: React.FC<BreakSheetPaperProps> = ({
                                       );
                                     }
                                   }}
-                                  className={`min-w-0 flex-1 bg-transparent px-1.5 py-1 text-[13px] font-extrabold text-black uppercase placeholder:font-medium placeholder:text-neutral-300 outline-none focus:bg-[#FAF7EC] ${
+                                  className={`min-w-0 flex-1 bg-transparent px-1.5 py-1 text-[13px] font-extrabold text-[#0A2A6B] uppercase placeholder:font-medium placeholder:text-[#2563EB]/35 outline-none focus:bg-[#EAF0FF] ${
                                     isAuto ? 'cursor-default' : ''
                                   }`}
                                 />
@@ -252,7 +252,7 @@ export const BreakSheetPaper: React.FC<BreakSheetPaperProps> = ({
                                       );
                                     }
                                   }}
-                                  className={`w-[58px] shrink-0 bg-transparent px-1 py-1 text-center font-mono text-[12px] font-bold text-black uppercase placeholder:font-medium placeholder:text-neutral-300 outline-none focus:bg-[#FAF7EC] ${
+                                  className={`w-[58px] shrink-0 bg-transparent px-1 py-1 text-center font-mono text-[12px] font-bold text-[#1E4ED8] uppercase placeholder:font-medium placeholder:text-[#2563EB]/35 outline-none focus:bg-[#EAF0FF] ${
                                     isAuto ? 'cursor-default' : ''
                                   }`}
                                 />
@@ -260,7 +260,7 @@ export const BreakSheetPaper: React.FC<BreakSheetPaperProps> = ({
                             </td>
 
                             {/* OUT */}
-                            <td className="border border-black p-1 text-center align-middle">
+                            <td className="border border-[#0A2A6B] p-1 text-center align-middle">
                               <input
                                 type="time"
                                 aria-label={`${meta.label} jam out ${entry.nama || idx + 1}`}
@@ -281,16 +281,16 @@ export const BreakSheetPaper: React.FC<BreakSheetPaperProps> = ({
                                     );
                                   }
                                 }}
-                                className={`w-full bg-transparent px-1 py-1 text-center font-mono text-[12px] font-bold tabular-nums outline-none focus:bg-[#FAF7EC] ${
+                                className={`w-full bg-transparent px-1 py-1 text-center font-mono text-[12px] font-bold tabular-nums outline-none focus:bg-[#EAF0FF] ${
                                   entry.isOverride
-                                    ? 'text-[#1D4ED8]'
-                                    : 'text-black'
+                                    ? 'text-[#2563EB]'
+                                    : 'text-[#0A2A6B]'
                                 }`}
                               />
                             </td>
 
                             {/* IN */}
-                            <td className="border border-black p-1 text-center align-middle">
+                            <td className="border border-[#0A2A6B] p-1 text-center align-middle">
                               <input
                                 type="time"
                                 aria-label={`${meta.label} jam in ${entry.nama || idx + 1}`}
@@ -311,16 +311,16 @@ export const BreakSheetPaper: React.FC<BreakSheetPaperProps> = ({
                                     );
                                   }
                                 }}
-                                className={`w-full bg-transparent px-1 py-1 text-center font-mono text-[12px] font-bold tabular-nums outline-none focus:bg-[#FAF7EC] ${
+                                className={`w-full bg-transparent px-1 py-1 text-center font-mono text-[12px] font-bold tabular-nums outline-none focus:bg-[#EAF0FF] ${
                                   entry.isOverride
-                                    ? 'text-[#1D4ED8]'
-                                    : 'text-black'
+                                    ? 'text-[#2563EB]'
+                                    : 'text-[#0A2A6B]'
                                 }`}
                               />
                             </td>
 
                             {/* AKSI / OVERRIDE (Screen Only) */}
-                            <td className="no-print border border-black p-1 text-center align-middle">
+                            <td className="no-print border border-[#0A2A6B] p-1 text-center align-middle">
                               {isAuto ? (
                                 <div className="flex items-center justify-center gap-1">
                                   <select
@@ -333,7 +333,7 @@ export const BreakSheetPaper: React.FC<BreakSheetPaperProps> = ({
                                         e.target.value
                                       )
                                     }
-                                    className="h-[28px] w-[58px] rounded border border-neutral-300 bg-white px-1 text-[10px] font-bold text-neutral-800 outline-none"
+                                    className="h-[28px] w-[58px] rounded border border-[#2563EB] bg-white px-1 text-[10px] font-bold text-[#0A2A6B] outline-none"
                                   >
                                     {BREAK_GROUP_NAMES.map((g) => (
                                       <option key={g} value={g}>
@@ -348,7 +348,7 @@ export const BreakSheetPaper: React.FC<BreakSheetPaperProps> = ({
                                       onClick={() =>
                                         onClearSingleOverride(entry.nama)
                                       }
-                                      className="inline-flex h-[28px] w-[28px] items-center justify-center rounded border border-blue-300 bg-blue-50 text-blue-700 hover:bg-blue-100"
+                                      className="inline-flex h-[28px] w-[28px] items-center justify-center rounded border border-[#2563EB]/50 bg-[#EAF0FF] text-[#1E4ED8] hover:bg-[#DBE6FF]"
                                     >
                                       <RotateCcw className="h-3 w-3" />
                                     </button>
@@ -359,7 +359,7 @@ export const BreakSheetPaper: React.FC<BreakSheetPaperProps> = ({
                                   type="button"
                                   aria-label={`Hapus baris ${idx + 1} di ${meta.label}`}
                                   onClick={() => onRemoveManualRow(group, idx)}
-                                  className="inline-flex min-h-[30px] items-center justify-center gap-1 rounded border border-neutral-300 bg-white px-2 py-1 text-[11px] font-semibold text-neutral-700 transition-colors hover:border-red-300 hover:bg-red-50 hover:text-red-700 whitespace-nowrap"
+                                  className="inline-flex min-h-[30px] items-center justify-center gap-1 rounded border border-[#2563EB]/40 bg-white px-2 py-1 text-[11px] font-semibold text-[#0A2A6B] transition-colors hover:border-[#DC2626] hover:bg-red-50 hover:text-[#DC2626] whitespace-nowrap"
                                 >
                                   <Trash2 className="h-3 w-3" />
                                   Hapus
@@ -373,14 +373,14 @@ export const BreakSheetPaper: React.FC<BreakSheetPaperProps> = ({
 
                     {/* Screen-only Add Person Button per Group in Manual Mode */}
                     {!isAuto && (
-                      <tr className="no-print bg-[#F3F3F1] hover:bg-[#EAEAE6]">
-                        <td colSpan={4} className="border border-black p-0">
+                      <tr className="no-print bg-[#EAF0FF] hover:bg-[#DBE6FF]">
+                        <td colSpan={4} className="border border-[#0A2A6B] p-0">
                           <button
                             type="button"
                             onClick={() => onAddManualRow(group)}
-                            className="flex min-h-[36px] w-full items-center justify-center gap-1.5 px-3 py-1.5 text-xs font-bold text-neutral-900 transition-colors"
+                            className="flex min-h-[36px] w-full items-center justify-center gap-1.5 px-3 py-1.5 text-xs font-bold text-[#0A2A6B] transition-colors"
                           >
-                            <Plus className="h-3.5 w-3.5 text-[#8F6D0F]" />
+                            <Plus className="h-3.5 w-3.5 text-[#1E4ED8]" />
                             {meta.addLabel}
                           </button>
                         </td>
@@ -393,15 +393,15 @@ export const BreakSheetPaper: React.FC<BreakSheetPaperProps> = ({
           </table>
         </div>
 
-        {/* Black Footer Banner */}
-        <div className="border-t-2 border-black bg-black px-3 py-2.5 text-center text-[13px] font-extrabold tracking-[0.04em] text-white uppercase sm:text-[14px]">
+        {/* Navy Footer Banner */}
+        <div className="border-t-2 border-[#0A2A6B] bg-[#0A2A6B] px-3 py-2.5 text-center text-[13px] font-extrabold tracking-[0.04em] text-white uppercase sm:text-[14px]">
           {isAuto
             ? 'JAM BREAK DIISI OLEH LEADER - AUTO DARI SHIFT'
             : 'JAM BREAK DIISI OLEH LEADER'}
         </div>
 
         {/* Screen-only Operational Footnote */}
-        <div className="no-print border-t border-neutral-200 bg-[#FAF9F6] px-4 py-2.5 text-center text-xs text-neutral-600">
+        <div className="no-print border-t border-[#2563EB]/25 bg-[#EAF0FF]/70 px-4 py-2.5 text-center text-xs text-[#0A2A6B]/80">
           {isAuto
             ? 'Ubah Shift di Man Power untuk pindah otomatis, atau edit langsung jam OUT/IN & dropdown B1–B4 di atas untuk override manual.'
             : 'Mode Manual aktif · Klik Tambah Orang atau Isi Jam Otomatis di panel kanan.'}

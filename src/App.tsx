@@ -574,27 +574,27 @@ export default function App() {
             : `${guestSummary.filledItems}/${guestSummary.totalItems} barang`;
 
   return (
-    <div className="min-h-screen bg-[#F6F5F2] text-[#141414]">
+    <div className="min-h-screen bg-[#EAF0FF] text-[#0A2A6B]">
       {/* 3-Zone Top Navigation Bar */}
-      <header className="no-print sticky top-0 z-30 border-b border-neutral-200 bg-white/95 backdrop-blur-sm">
+      <header className="no-print sticky top-0 z-30 border-b border-[#2563EB]/25 bg-white/95 backdrop-blur-sm">
         <div className="mx-auto flex h-14 max-w-[1220px] items-center justify-between gap-8 px-4 sm:px-6">
           {/* Zone 1: Single-line Brand Wordmark */}
           <a
             href="#top"
-            className="font-display text-lg font-extrabold tracking-tight text-neutral-950 whitespace-nowrap shrink-0"
+            className="font-display text-lg font-extrabold tracking-tight text-[#0A2A6B] whitespace-nowrap shrink-0"
           >
-            JUSTUS CIBUBUR
+            JUST<span className="text-[#C9A227]">US</span> CIBUBUR
           </a>
 
           {/* Zone 2: Clean single-line 5-module navigation links */}
-          <nav className="hidden items-center gap-5 text-sm font-medium text-neutral-600 md:flex">
+          <nav className="hidden items-center gap-5 text-sm font-medium text-[#0A2A6B]/70 md:flex">
             <button
               type="button"
               onClick={() => setActiveModule('mp')}
               className={`border-b-2 py-1 transition-colors whitespace-nowrap shrink-0 ${
                 activeModule === 'mp'
-                  ? 'border-neutral-950 font-semibold text-neutral-950'
-                  : 'border-transparent hover:text-neutral-950'
+                  ? 'border-[#1E4ED8] font-semibold text-[#0A2A6B]'
+                  : 'border-transparent hover:text-[#0A2A6B]'
               }`}
             >
               Man Power
@@ -604,8 +604,8 @@ export default function App() {
               onClick={() => setActiveModule('com')}
               className={`border-b-2 py-1 transition-colors whitespace-nowrap shrink-0 ${
                 activeModule === 'com'
-                  ? 'border-neutral-950 font-semibold text-neutral-950'
-                  : 'border-transparent hover:text-neutral-950'
+                  ? 'border-[#1E4ED8] font-semibold text-[#0A2A6B]'
+                  : 'border-transparent hover:text-[#0A2A6B]'
               }`}
             >
               Commodity / QTY
@@ -615,8 +615,8 @@ export default function App() {
               onClick={() => setActiveModule('stock')}
               className={`border-b-2 py-1 transition-colors whitespace-nowrap shrink-0 ${
                 activeModule === 'stock'
-                  ? 'border-neutral-950 font-semibold text-neutral-950'
-                  : 'border-transparent hover:text-neutral-950'
+                  ? 'border-[#1E4ED8] font-semibold text-[#0A2A6B]'
+                  : 'border-transparent hover:text-[#0A2A6B]'
               }`}
             >
               Guest Supply &amp; Stock
@@ -626,8 +626,8 @@ export default function App() {
               onClick={() => setActiveModule('shs')}
               className={`border-b-2 py-1 transition-colors whitespace-nowrap shrink-0 ${
                 activeModule === 'shs'
-                  ? 'border-neutral-950 font-semibold text-neutral-950'
-                  : 'border-transparent hover:text-neutral-950'
+                  ? 'border-[#1E4ED8] font-semibold text-[#0A2A6B]'
+                  : 'border-transparent hover:text-[#0A2A6B]'
               }`}
             >
               Suggest / Hold
@@ -637,8 +637,8 @@ export default function App() {
               onClick={() => setActiveModule('brk')}
               className={`border-b-2 py-1 transition-colors whitespace-nowrap shrink-0 ${
                 activeModule === 'brk'
-                  ? 'border-neutral-950 font-semibold text-neutral-950'
-                  : 'border-transparent hover:text-neutral-950'
+                  ? 'border-[#1E4ED8] font-semibold text-[#0A2A6B]'
+                  : 'border-transparent hover:text-[#0A2A6B]'
               }`}
             >
               Skema Break
@@ -653,7 +653,7 @@ export default function App() {
                   type="button"
                   onClick={() => void handleSyncActiveNow()}
                   title={`Tersambung: ${user.email || user.displayName || 'Akun Google'}`}
-                  className="hidden sm:inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-neutral-300 bg-white px-3 py-2 text-xs font-semibold text-neutral-800 transition-colors hover:bg-neutral-50 whitespace-nowrap shrink-0"
+                  className="hidden sm:inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-[#2563EB] bg-white px-3 py-2 text-xs font-semibold text-[#0A2A6B] transition-colors hover:bg-[#EAF0FF] whitespace-nowrap shrink-0"
                 >
                   <CloudUpload className="h-3.5 w-3.5 text-[#15803D]" />
                   Simpan Cloud
@@ -661,7 +661,7 @@ export default function App() {
                 <button
                   type="button"
                   onClick={() => void signOut()}
-                  className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-neutral-300 bg-white px-3 py-2 text-xs font-semibold text-neutral-700 transition-colors hover:bg-neutral-50 whitespace-nowrap shrink-0"
+                  className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-[#2563EB] bg-white px-3 py-2 text-xs font-semibold text-[#0A2A6B] transition-colors hover:bg-[#EAF0FF] whitespace-nowrap shrink-0"
                 >
                   <LogOut className="h-3.5 w-3.5" />
                   <span className="hidden sm:inline">Keluar</span>
@@ -672,16 +672,16 @@ export default function App() {
                 type="button"
                 disabled={isSigningIn}
                 onClick={() => void signIn()}
-                className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-neutral-300 bg-white px-3 py-2 text-xs font-semibold text-neutral-900 transition-colors hover:bg-neutral-50 whitespace-nowrap shrink-0 disabled:opacity-60"
+                className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-[#2563EB] bg-white px-3 py-2 text-xs font-semibold text-[#0A2A6B] transition-colors hover:bg-[#EAF0FF] whitespace-nowrap shrink-0 disabled:opacity-60"
               >
-                <LogIn className="h-3.5 w-3.5 text-[#8F6D0F]" />
+                <LogIn className="h-3.5 w-3.5 text-[#C9A227]" />
                 {isSigningIn ? 'Masuk...' : 'Masuk Cloud'}
               </button>
             )}
             <button
               type="button"
               onClick={handlePrint}
-              className="inline-flex min-h-[40px] items-center gap-2 rounded-lg bg-[#141414] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#2B2B2B] whitespace-nowrap shrink-0"
+              className="inline-flex min-h-[40px] items-center gap-2 rounded-lg bg-[linear-gradient(135deg,#0A2A6B,#2563EB)] px-4 py-2 text-xs font-semibold text-white transition-opacity hover:opacity-95 whitespace-nowrap shrink-0"
             >
               <Printer className="h-3.5 w-3.5 text-[#C9A227]" />
               Print Langsung
@@ -694,8 +694,8 @@ export default function App() {
       <main id="top" className="mx-auto max-w-[1220px] px-3 py-5 sm:px-6 sm:py-7">
         {/* Mobile Controls (5-Module Switcher + Sheet/Tools Toggle + Quick Export Bar) */}
         <div className="no-print mb-4 flex flex-col gap-3 lg:hidden">
-          <div className="flex items-center justify-between gap-2 text-xs text-neutral-600">
-            <span className="truncate font-semibold text-neutral-900">
+          <div className="flex items-center justify-between gap-2 text-xs text-[#0A2A6B]/80">
+            <span className="truncate font-semibold text-[#0A2A6B]">
               {activeModule === 'stock' || activeModule === 'shs'
                 ? formatIndonesianDate(activeSheet.isoDate) || activeSheet.dateLabel
                 : activeModule === 'brk'
@@ -708,14 +708,14 @@ export default function App() {
           </div>
 
           {/* Primary 5-Module Switcher on Mobile */}
-          <div className="grid grid-cols-2 gap-1 rounded-lg bg-neutral-200/80 p-1 sm:grid-cols-5">
+          <div className="grid grid-cols-2 gap-1 rounded-lg border border-[#2563EB]/30 bg-white/80 p-1 sm:grid-cols-5">
             <button
               type="button"
               onClick={() => setActiveModule('mp')}
               className={`min-h-[44px] rounded-md px-2 py-2 text-xs font-semibold transition-colors whitespace-nowrap ${
                 activeModule === 'mp'
-                  ? 'bg-neutral-950 text-white shadow-xs'
-                  : 'text-neutral-700 hover:text-neutral-950'
+                  ? 'bg-[linear-gradient(135deg,#0A2A6B,#2563EB)] text-white shadow-xs'
+                  : 'text-[#0A2A6B] hover:bg-[#EAF0FF]'
               }`}
             >
               Man Power
@@ -725,8 +725,8 @@ export default function App() {
               onClick={() => setActiveModule('com')}
               className={`min-h-[44px] rounded-md px-2 py-2 text-xs font-semibold transition-colors whitespace-nowrap ${
                 activeModule === 'com'
-                  ? 'bg-neutral-950 text-white shadow-xs'
-                  : 'text-neutral-700 hover:text-neutral-950'
+                  ? 'bg-[linear-gradient(135deg,#0A2A6B,#2563EB)] text-white shadow-xs'
+                  : 'text-[#0A2A6B] hover:bg-[#EAF0FF]'
               }`}
             >
               Commodity
@@ -736,8 +736,8 @@ export default function App() {
               onClick={() => setActiveModule('stock')}
               className={`min-h-[44px] rounded-md px-2 py-2 text-xs font-semibold transition-colors whitespace-nowrap ${
                 activeModule === 'stock'
-                  ? 'bg-neutral-950 text-white shadow-xs'
-                  : 'text-neutral-700 hover:text-neutral-950'
+                  ? 'bg-[linear-gradient(135deg,#0A2A6B,#2563EB)] text-white shadow-xs'
+                  : 'text-[#0A2A6B] hover:bg-[#EAF0FF]'
               }`}
             >
               Guest Supply
@@ -747,8 +747,8 @@ export default function App() {
               onClick={() => setActiveModule('shs')}
               className={`min-h-[44px] rounded-md px-2 py-2 text-xs font-semibold transition-colors whitespace-nowrap ${
                 activeModule === 'shs'
-                  ? 'bg-neutral-950 text-white shadow-xs'
-                  : 'text-neutral-700 hover:text-neutral-950'
+                  ? 'bg-[linear-gradient(135deg,#0A2A6B,#2563EB)] text-white shadow-xs'
+                  : 'text-[#0A2A6B] hover:bg-[#EAF0FF]'
               }`}
             >
               Suggest / Hold
@@ -758,8 +758,8 @@ export default function App() {
               onClick={() => setActiveModule('brk')}
               className={`col-span-2 min-h-[44px] rounded-md px-2 py-2 text-xs font-semibold transition-colors whitespace-nowrap sm:col-span-1 ${
                 activeModule === 'brk'
-                  ? 'bg-neutral-950 text-white shadow-xs'
-                  : 'text-neutral-700 hover:text-neutral-950'
+                  ? 'bg-[linear-gradient(135deg,#0A2A6B,#2563EB)] text-white shadow-xs'
+                  : 'text-[#0A2A6B] hover:bg-[#EAF0FF]'
               }`}
             >
               Skema Break
@@ -767,14 +767,14 @@ export default function App() {
           </div>
 
           {/* Secondary Sheet vs Tools Switcher on Mobile */}
-          <div className="grid grid-cols-2 gap-1 rounded-lg border border-neutral-200 bg-white p-1">
+          <div className="grid grid-cols-2 gap-1 rounded-lg border border-[#2563EB]/30 bg-white p-1">
             <button
               type="button"
               onClick={() => setMobilePane('sheet')}
               className={`min-h-[40px] rounded-md px-3 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap ${
                 mobilePane === 'sheet'
-                  ? 'bg-[#FAF7EC] text-neutral-950'
-                  : 'text-neutral-600 hover:text-neutral-950'
+                  ? 'bg-[#EAF0FF] text-[#0A2A6B]'
+                  : 'text-[#0A2A6B]/70 hover:text-[#0A2A6B]'
               }`}
             >
               {activeModule === 'mp'
@@ -792,8 +792,8 @@ export default function App() {
               onClick={() => setMobilePane('tools')}
               className={`min-h-[40px] rounded-md px-3 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap ${
                 mobilePane === 'tools'
-                  ? 'bg-[#FAF7EC] text-neutral-950'
-                  : 'text-neutral-600 hover:text-neutral-950'
+                  ? 'bg-[#EAF0FF] text-[#0A2A6B]'
+                  : 'text-[#0A2A6B]/70 hover:text-[#0A2A6B]'
               }`}
             >
               Printer &amp; Ringkasan
@@ -808,7 +808,7 @@ export default function App() {
                   <button
                     type="button"
                     onClick={() => handleStepDay(-1)}
-                    className="flex min-h-[42px] items-center justify-center gap-1.5 rounded-lg bg-[#141414] px-3 py-2 text-xs font-semibold text-white whitespace-nowrap"
+                    className="flex min-h-[42px] items-center justify-center gap-1.5 rounded-lg bg-[linear-gradient(135deg,#0A2A6B,#2563EB)] px-3 py-2 text-xs font-semibold text-white whitespace-nowrap"
                   >
                     <ArrowLeft className="h-3.5 w-3.5" />
                     Hari Sebelumnya
@@ -816,7 +816,7 @@ export default function App() {
                   <button
                     type="button"
                     onClick={() => handleStepDay(1)}
-                    className="flex min-h-[42px] items-center justify-center gap-1.5 rounded-lg bg-[#141414] px-3 py-2 text-xs font-semibold text-white whitespace-nowrap"
+                    className="flex min-h-[42px] items-center justify-center gap-1.5 rounded-lg bg-[linear-gradient(135deg,#0A2A6B,#2563EB)] px-3 py-2 text-xs font-semibold text-white whitespace-nowrap"
                   >
                     Hari Berikutnya
                     <ArrowRight className="h-3.5 w-3.5" />
@@ -831,7 +831,7 @@ export default function App() {
                   onChange={(e) =>
                     handleChangePrinterSize(e.target.value as PrinterSize)
                   }
-                  className="h-11 flex-1 rounded-lg border border-neutral-300 bg-white px-3 text-xs font-semibold text-neutral-900 outline-none"
+                  className="h-11 flex-1 rounded-lg border border-[#2563EB] bg-white px-3 text-xs font-semibold text-[#0A2A6B] outline-none"
                 >
                   <option value="80">Printer: iWare 80mm (Thermal)</option>
                   <option value="58">Printer: iWare 58mm (Mini)</option>
@@ -853,9 +853,9 @@ export default function App() {
                   <button
                     type="button"
                     onClick={handleDownloadComTemplate}
-                    className="flex min-h-[44px] items-center justify-center gap-1.5 rounded-lg border border-[#C9A227] bg-[#FAF7EC] px-3 py-2 text-xs font-semibold text-neutral-900 whitespace-nowrap"
+                    className="flex min-h-[44px] items-center justify-center gap-1.5 rounded-lg bg-[#C9A227] px-3 py-2 text-xs font-bold text-white whitespace-nowrap"
                   >
-                    <Download className="h-3.5 w-3.5 text-[#8F6D0F]" />
+                    <Download className="h-3.5 w-3.5" />
                     Template Kosong
                   </button>
                   <button
@@ -874,7 +874,7 @@ export default function App() {
                   <button
                     type="button"
                     onClick={handleDownloadStockRecap}
-                    className="flex min-h-[44px] items-center justify-center gap-1.5 rounded-lg bg-[#1D4ED8] px-3 py-2 text-xs font-semibold text-white whitespace-nowrap"
+                    className="flex min-h-[44px] items-center justify-center gap-1.5 rounded-lg bg-[linear-gradient(135deg,#0A2A6B,#2563EB)] px-3 py-2 text-xs font-semibold text-white whitespace-nowrap"
                   >
                     <Table2 className="h-3.5 w-3.5" />
                     Rekap Tanggal CSV
@@ -895,7 +895,7 @@ export default function App() {
                   <button
                     type="button"
                     onClick={handleCopyShsWhatsApp}
-                    className="flex min-h-[44px] items-center justify-center gap-1.5 rounded-lg bg-[#1D4ED8] px-3 py-2 text-xs font-semibold text-white whitespace-nowrap"
+                    className="flex min-h-[44px] items-center justify-center gap-1.5 rounded-lg bg-[linear-gradient(135deg,#0A2A6B,#2563EB)] px-3 py-2 text-xs font-semibold text-white whitespace-nowrap"
                   >
                     <MessageSquare className="h-3.5 w-3.5" />
                     Copy WhatsApp
@@ -916,7 +916,7 @@ export default function App() {
                   <button
                     type="button"
                     onClick={() => setActiveModule('brk')}
-                    className="flex min-h-[44px] items-center justify-center gap-1.5 rounded-lg bg-[#C9A227] px-3 py-2 text-xs font-bold text-black whitespace-nowrap"
+                    className="flex min-h-[44px] items-center justify-center gap-1.5 rounded-lg bg-[#C9A227] px-3 py-2 text-xs font-bold text-white whitespace-nowrap"
                   >
                     <Clock className="h-3.5 w-3.5" />
                     Skema Break Auto
@@ -938,7 +938,7 @@ export default function App() {
                     <button
                       type="button"
                       onClick={() => setActiveModule('mp')}
-                      className="flex min-h-[44px] items-center justify-center gap-1 rounded-lg bg-[#C9A227] px-2 py-2 text-xs font-bold text-black whitespace-nowrap"
+                      className="flex min-h-[44px] items-center justify-center gap-1 rounded-lg bg-[#C9A227] px-2 py-2 text-xs font-bold text-white whitespace-nowrap"
                     >
                       <Clock className="h-3.5 w-3.5" />
                       Edit Shift
@@ -947,7 +947,7 @@ export default function App() {
                     <button
                       type="button"
                       onClick={handleAutoFillBreakTimes}
-                      className="flex min-h-[44px] items-center justify-center gap-1 rounded-lg bg-[#C9A227] px-2 py-2 text-xs font-bold text-black whitespace-nowrap"
+                      className="flex min-h-[44px] items-center justify-center gap-1 rounded-lg bg-[#C9A227] px-2 py-2 text-xs font-bold text-white whitespace-nowrap"
                     >
                       <Clock className="h-3.5 w-3.5" />
                       Isi Jam
@@ -956,7 +956,7 @@ export default function App() {
                   <button
                     type="button"
                     onClick={handleCopyBreakWhatsApp}
-                    className="flex min-h-[44px] items-center justify-center gap-1 rounded-lg bg-[#1D4ED8] px-2 py-2 text-xs font-semibold text-white whitespace-nowrap"
+                    className="flex min-h-[44px] items-center justify-center gap-1 rounded-lg bg-[linear-gradient(135deg,#0A2A6B,#2563EB)] px-2 py-2 text-xs font-semibold text-white whitespace-nowrap"
                   >
                     <MessageSquare className="h-3.5 w-3.5" />
                     Copy WA
@@ -979,7 +979,7 @@ export default function App() {
         {(notice || authNotice) && (
           <div
             role="status"
-            className="no-print mb-4 flex items-center justify-between gap-4 rounded-lg border border-[#C9A227]/40 bg-[#FAF7EC] px-4 py-2.5 text-xs font-medium text-neutral-900"
+            className="no-print mb-4 flex items-center justify-between gap-4 rounded-lg border border-[#2563EB]/40 bg-white px-4 py-2.5 text-xs font-medium text-[#0A2A6B] shadow-xs"
           >
             <span>{authNotice || notice}</span>
             <button
@@ -988,7 +988,7 @@ export default function App() {
                 setNotice(null);
                 clearAuthNotice();
               }}
-              className="font-semibold text-[#8F6D0F] hover:underline whitespace-nowrap"
+              className="font-semibold text-[#1E4ED8] hover:underline whitespace-nowrap"
             >
               Tutup
             </button>

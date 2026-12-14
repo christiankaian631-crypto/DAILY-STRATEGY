@@ -97,7 +97,7 @@ export const BreakSidebar: React.FC<BreakSidebarProps> = ({
 
   return (
     <aside className="no-print flex flex-col gap-5">
-      <div className="rounded-xl border border-neutral-200 bg-white">
+      <div className="rounded-xl border border-[#2563EB]/30 bg-white shadow-xs">
         {/* Section 1: Printer iWare & PDF */}
         <PrinterControlBlock
           printerSize={printerSize}
@@ -108,12 +108,12 @@ export const BreakSidebar: React.FC<BreakSidebarProps> = ({
           onPrintDirect={onPrintDirect}
         />
 
-        <hr className="border-neutral-200" />
+        <hr className="border-[#EAF0FF]" />
 
         {/* Section 2: Mode Auto / Manual & Ekspor */}
         <div className="p-5">
           <div className="flex items-center justify-between gap-2">
-            <h2 className="text-sm font-bold tracking-tight text-neutral-900">
+            <h2 className="text-sm font-bold tracking-tight text-[#0A2A6B]">
               Mode Break &amp; Ekspor
             </h2>
             <span className="font-mono text-[11px] font-semibold text-[#15803D]">
@@ -121,14 +121,14 @@ export const BreakSidebar: React.FC<BreakSidebarProps> = ({
             </span>
           </div>
 
-          <div className="mt-3 grid grid-cols-2 gap-1.5 rounded-lg bg-neutral-100 p-1">
+          <div className="mt-3 grid grid-cols-2 gap-1.5 rounded-lg border border-[#2563EB]/30 bg-[#EAF0FF]/60 p-1">
             <button
               type="button"
               onClick={() => onChangeMode('auto')}
               className={`min-h-[36px] rounded-md px-2 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap ${
                 isAuto
-                  ? 'bg-neutral-900 text-white'
-                  : 'text-neutral-700 hover:text-neutral-950'
+                  ? 'bg-[linear-gradient(135deg,#0A2A6B,#2563EB)] text-white'
+                  : 'text-[#0A2A6B] hover:bg-white'
               }`}
             >
               Auto Man Power
@@ -138,8 +138,8 @@ export const BreakSidebar: React.FC<BreakSidebarProps> = ({
               onClick={() => onChangeMode('manual')}
               className={`min-h-[36px] rounded-md px-2 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap ${
                 !isAuto
-                  ? 'bg-neutral-900 text-white'
-                  : 'text-neutral-700 hover:text-neutral-950'
+                  ? 'bg-[linear-gradient(135deg,#0A2A6B,#2563EB)] text-white'
+                  : 'text-[#0A2A6B] hover:bg-white'
               }`}
             >
               Manual
@@ -151,7 +151,7 @@ export const BreakSidebar: React.FC<BreakSidebarProps> = ({
               <button
                 type="button"
                 onClick={onOpenManPower}
-                className="flex min-h-[42px] w-full items-center justify-center gap-2 rounded-lg bg-[#C9A227] px-4 py-2 text-xs font-bold text-black transition-colors hover:bg-[#B48F1E] whitespace-nowrap"
+                className="flex min-h-[42px] w-full items-center justify-center gap-2 rounded-lg bg-[#C9A227] px-4 py-2 text-xs font-bold text-white transition-colors hover:bg-[#B48F1E] whitespace-nowrap"
               >
                 <Users className="h-4 w-4" />
                 Edit Shift di Man Power
@@ -160,7 +160,7 @@ export const BreakSidebar: React.FC<BreakSidebarProps> = ({
               <button
                 type="button"
                 onClick={onAutoFillTimes}
-                className="flex min-h-[42px] w-full items-center justify-center gap-2 rounded-lg bg-[#C9A227] px-4 py-2 text-xs font-bold text-black transition-colors hover:bg-[#B48F1E] whitespace-nowrap"
+                className="flex min-h-[42px] w-full items-center justify-center gap-2 rounded-lg bg-[#C9A227] px-4 py-2 text-xs font-bold text-white transition-colors hover:bg-[#B48F1E] whitespace-nowrap"
               >
                 <Clock className="h-4 w-4" />
                 Isi Jam Otomatis
@@ -170,7 +170,7 @@ export const BreakSidebar: React.FC<BreakSidebarProps> = ({
             <button
               type="button"
               onClick={onCopyWhatsApp}
-              className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-lg bg-[#1D4ED8] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#1E40AF] whitespace-nowrap"
+              className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-lg bg-[linear-gradient(135deg,#0A2A6B,#2563EB)] px-4 py-2 text-xs font-semibold text-white transition-opacity hover:opacity-95 whitespace-nowrap"
             >
               <MessageSquare className="h-4 w-4" />
               Copy ke WhatsApp
@@ -188,7 +188,7 @@ export const BreakSidebar: React.FC<BreakSidebarProps> = ({
             <button
               type="button"
               onClick={onDownloadFilled}
-              className="flex min-h-[40px] w-full items-center justify-center gap-2 rounded-lg border border-emerald-300 bg-emerald-50/70 px-4 py-2 text-xs font-semibold text-emerald-900 transition-colors hover:bg-emerald-100 whitespace-nowrap"
+              className="flex min-h-[40px] w-full items-center justify-center gap-2 rounded-lg border border-emerald-300 bg-emerald-50/70 px-4 py-2 text-xs font-semibold text-[#15803D] transition-colors hover:bg-emerald-100 whitespace-nowrap"
             >
               <Download className="h-4 w-4" />
               Download Isian Break (CSV)
@@ -197,43 +197,43 @@ export const BreakSidebar: React.FC<BreakSidebarProps> = ({
             <button
               type="button"
               onClick={onDownloadTemplate}
-              className="flex min-h-[40px] w-full items-center justify-center gap-2 rounded-lg border border-[#C9A227] bg-[#FAF7EC] px-4 py-2 text-xs font-semibold text-neutral-900 transition-colors hover:bg-[#F4ECCD] whitespace-nowrap"
+              className="flex min-h-[40px] w-full items-center justify-center gap-2 rounded-lg border border-[#2563EB] bg-white px-4 py-2 text-xs font-semibold text-[#0A2A6B] transition-colors hover:bg-[#EAF0FF] whitespace-nowrap"
             >
-              <Download className="h-4 w-4 text-[#8F6D0F]" />
+              <Download className="h-4 w-4 text-[#C9A227]" />
               Download Template Kosong
             </button>
           </div>
         </div>
 
-        <hr className="border-neutral-200" />
+        <hr className="border-[#EAF0FF]" />
 
         {/* Section 3: Ringkasan & Filter Break */}
         <div className="p-5">
           <div className="flex items-center justify-between gap-2">
-            <h2 className="text-sm font-bold tracking-tight text-neutral-900">
+            <h2 className="text-sm font-bold tracking-tight text-[#0A2A6B]">
               Ringkasan &amp; Filter Break
             </h2>
-            <span className="font-mono text-xs font-semibold text-[#8F6D0F] tabular-nums">
+            <span className="font-mono text-xs font-semibold text-[#1E4ED8] tabular-nums">
               {summary.totalStaffFilled} staff
             </span>
           </div>
 
           <div className="relative mt-3">
-            <Search className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-neutral-400" />
+            <Search className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-[#1E4ED8]" />
             <input
               type="text"
               aria-label="Cari nama staff di Skema Break"
               value={searchQuery}
               placeholder="Cari nama staff atau shift..."
               onChange={(e) => onSearchChange(e.target.value)}
-              className="h-11 w-full rounded-lg border border-neutral-300 bg-white pr-9 pl-9 text-xs font-medium text-neutral-900 placeholder:text-neutral-400 outline-none transition-colors focus:border-[#8F6D0F]"
+              className="h-11 w-full rounded-lg border border-[#2563EB] bg-white pr-9 pl-9 text-xs font-medium text-[#0A2A6B] placeholder:text-[#1E4ED8]/45 outline-none transition-colors focus:border-[#0A2A6B]"
             />
             {searchQuery && (
               <button
                 type="button"
                 aria-label="Hapus pencarian"
                 onClick={() => onSearchChange('')}
-                className="absolute top-1/2 right-2 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded text-neutral-400 hover:bg-neutral-100 hover:text-neutral-700"
+                className="absolute top-1/2 right-2 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded text-[#1E4ED8]/60 hover:bg-[#EAF0FF] hover:text-[#0A2A6B]"
               >
                 <X className="h-3.5 w-3.5" />
               </button>
@@ -246,8 +246,8 @@ export const BreakSidebar: React.FC<BreakSidebarProps> = ({
               onClick={() => onSelectGroup(null)}
               className={`min-h-[36px] rounded-md px-2.5 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap ${
                 selectedGroup === null
-                  ? 'bg-neutral-900 text-white'
-                  : 'bg-neutral-100 text-neutral-700 hover:bg-neutral-200'
+                  ? 'bg-[linear-gradient(135deg,#0A2A6B,#2563EB)] text-white'
+                  : 'bg-[#EAF0FF] text-[#0A2A6B] hover:bg-[#DBE6FF]'
               }`}
             >
               Semua
@@ -261,8 +261,8 @@ export const BreakSidebar: React.FC<BreakSidebarProps> = ({
                   onClick={() => onSelectGroup(active ? null : grp)}
                   className={`min-h-[36px] rounded-md px-2.5 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap ${
                     active
-                      ? 'bg-neutral-800 text-white'
-                      : 'bg-neutral-100 text-neutral-700 hover:bg-neutral-200'
+                      ? 'bg-[#C9A227] text-white'
+                      : 'bg-[#EAF0FF] text-[#0A2A6B] hover:bg-[#DBE6FF]'
                   }`}
                 >
                   {grp}
@@ -271,7 +271,7 @@ export const BreakSidebar: React.FC<BreakSidebarProps> = ({
             })}
           </div>
 
-          <ul className="mt-3 flex flex-col divide-y divide-neutral-100">
+          <ul className="mt-3 flex flex-col divide-y divide-[#EAF0FF]">
             {BREAK_GROUP_NAMES.map((grp) => {
               const meta = BREAK_GROUP_META[grp];
               return (
@@ -280,14 +280,14 @@ export const BreakSidebar: React.FC<BreakSidebarProps> = ({
                   className="flex items-center justify-between gap-3 py-2"
                 >
                   <div className="min-w-0">
-                    <span className="block truncate text-xs font-semibold text-neutral-900">
+                    <span className="block truncate text-xs font-semibold text-[#0A2A6B]">
                       {meta.label}
                     </span>
-                    <span className="font-mono text-[11px] text-neutral-500 tabular-nums">
+                    <span className="font-mono text-[11px] text-[#1E4ED8]/75 tabular-nums">
                       {meta.standardLabel}
                     </span>
                   </div>
-                  <span className="shrink-0 font-mono text-xs font-semibold text-neutral-700 tabular-nums">
+                  <span className="shrink-0 font-mono text-xs font-semibold text-[#0A2A6B] tabular-nums">
                     {summary.countsByGroup[grp]} orang
                   </span>
                 </li>
@@ -295,19 +295,19 @@ export const BreakSidebar: React.FC<BreakSidebarProps> = ({
             })}
           </ul>
 
-          <div className="mt-4 flex flex-col gap-2 border-t border-neutral-100 pt-4">
+          <div className="mt-4 flex flex-col gap-2 border-t border-[#EAF0FF] pt-4">
             {isAuto ? (
               overrideCount > 0 ? (
                 <button
                   type="button"
                   onClick={onClearAllOverrides}
-                  className="flex min-h-[40px] w-full items-center justify-center gap-2 rounded-lg border border-blue-300 bg-blue-50 px-4 py-2 text-xs font-semibold text-blue-900 transition-colors hover:bg-blue-100 whitespace-nowrap"
+                  className="flex min-h-[40px] w-full items-center justify-center gap-2 rounded-lg border border-[#2563EB] bg-[#EAF0FF] px-4 py-2 text-xs font-semibold text-[#0A2A6B] transition-colors hover:bg-[#DBE6FF] whitespace-nowrap"
                 >
-                  <RotateCcw className="h-3.5 w-3.5" />
+                  <RotateCcw className="h-3.5 w-3.5 text-[#1E4ED8]" />
                   Reset {overrideCount} Override ke Shift
                 </button>
               ) : (
-                <p className="text-center text-[11px] font-medium text-neutral-500">
+                <p className="text-center text-[11px] font-medium text-[#1E4ED8]/75">
                   Semua jam mengikuti shift Man Power secara otomatis.
                 </p>
               )
@@ -316,9 +316,9 @@ export const BreakSidebar: React.FC<BreakSidebarProps> = ({
                 <button
                   type="button"
                   onClick={onResetDefault}
-                  className="flex min-h-[40px] w-full items-center justify-center gap-2 rounded-lg border border-neutral-300 bg-[#FAF7EC] px-4 py-2 text-xs font-semibold text-neutral-900 transition-colors hover:bg-[#F4ECCD] whitespace-nowrap"
+                  className="flex min-h-[40px] w-full items-center justify-center gap-2 rounded-lg border border-[#2563EB] bg-[#EAF0FF]/60 px-4 py-2 text-xs font-semibold text-[#0A2A6B] transition-colors hover:bg-[#EAF0FF] whitespace-nowrap"
                 >
-                  <Sparkles className="h-3.5 w-3.5 text-[#8F6D0F]" />
+                  <Sparkles className="h-3.5 w-3.5 text-[#C9A227]" />
                   Kembalikan Susunan Default
                 </button>
 
@@ -326,9 +326,9 @@ export const BreakSidebar: React.FC<BreakSidebarProps> = ({
                   <button
                     type="button"
                     onClick={() => setConfirmReset(true)}
-                    className="flex min-h-[40px] w-full items-center justify-center gap-2 rounded-lg border border-neutral-300 bg-white px-4 py-2 text-xs font-semibold text-neutral-700 transition-colors hover:bg-neutral-50 hover:text-neutral-950 whitespace-nowrap"
+                    className="flex min-h-[40px] w-full items-center justify-center gap-2 rounded-lg border border-[#2563EB]/50 bg-white px-4 py-2 text-xs font-semibold text-[#0A2A6B] transition-colors hover:bg-[#EAF0FF] whitespace-nowrap"
                   >
-                    <RotateCcw className="h-3.5 w-3.5" />
+                    <RotateCcw className="h-3.5 w-3.5 text-[#1E4ED8]" />
                     Reset Kosong
                   </button>
                 ) : (
@@ -343,14 +343,14 @@ export const BreakSidebar: React.FC<BreakSidebarProps> = ({
                           onResetEmpty();
                           setConfirmReset(false);
                         }}
-                        className="min-h-[38px] flex-1 rounded-md bg-red-700 px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-red-800 whitespace-nowrap"
+                        className="min-h-[38px] flex-1 rounded-md bg-[#DC2626] px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-[#B91C1C] whitespace-nowrap"
                       >
                         Ya, Kosongkan
                       </button>
                       <button
                         type="button"
                         onClick={() => setConfirmReset(false)}
-                        className="min-h-[38px] flex-1 rounded-md border border-neutral-300 bg-white px-3 py-1.5 text-xs font-semibold text-neutral-700 transition-colors hover:bg-neutral-50 whitespace-nowrap"
+                        className="min-h-[38px] flex-1 rounded-md border border-[#2563EB]/40 bg-white px-3 py-1.5 text-xs font-semibold text-[#0A2A6B] transition-colors hover:bg-[#EAF0FF] whitespace-nowrap"
                       >
                         Batal
                       </button>
@@ -362,7 +362,7 @@ export const BreakSidebar: React.FC<BreakSidebarProps> = ({
           </div>
         </div>
 
-        <hr className="border-neutral-200" />
+        <hr className="border-[#EAF0FF]" />
 
         {/* Section 4: Date & Daily Archive */}
         <DateArchiveBlock

@@ -9,8 +9,8 @@
 @layer base {
   body {
     font-family: var(--font-sans);
-    background-color: #f6f5f2;
-    color: #141414;
+    background-color: #eaf0ff;
+    color: #0a2a6b;
   }
 }
 
@@ -19,7 +19,7 @@
   html,
   body {
     background: #ffffff !important;
-    color: #000000 !important;
+    color: #0a2a6b !important;
     margin: 0 !important;
     padding: 0 !important;
   }
@@ -37,7 +37,7 @@
   }
 
   .print-paper {
-    border: 2px solid #000000 !important;
+    border: 2px solid #0a2a6b !important;
     box-shadow: none !important;
     border-radius: 0 !important;
     max-width: none !important;
@@ -47,9 +47,15 @@
     -webkit-print-color-adjust: exact !important;
   }
 
-  .print-paper input {
+  .print-paper input,
+  .print-paper select {
     border: none !important;
     background: transparent !important;
-    color: #000000 !important;
+  }
+
+  .print-paper td input,
+  .print-paper td select,
+  .print-paper .print-dark-text input {
+    color: #0a2a6b !important;
   }
 }

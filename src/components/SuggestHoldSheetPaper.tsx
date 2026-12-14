@@ -53,12 +53,12 @@ export const SuggestHoldSheetPaper: React.FC<SuggestHoldSheetPaperProps> = ({
     <div className="print-sheet-wrapper w-full">
       <div
         ref={paperRef}
-        className="print-paper mx-auto w-full max-w-[780px] border-2 border-black bg-white shadow-[0_1px_3px_rgba(0,0,0,0.06)]"
+        className="print-paper mx-auto w-full max-w-[780px] border-2 border-[#0A2A6B] bg-white shadow-[0_1px_4px_rgba(10,42,107,0.1)]"
       >
         {/* Sheet Header */}
-        <div className="border-b-2 border-black px-4 pt-4 pb-3 text-center">
+        <div className="border-b-2 border-[#0A2A6B] bg-[linear-gradient(135deg,#0A2A6B_0%,#1E4ED8_55%,#2563EB_100%)] px-4 pt-4 pb-3 text-center text-white">
           <div className="inline-flex flex-col items-center">
-            <div className="font-sans text-[44px] leading-none font-black tracking-[-0.03em] text-black sm:text-[50px]">
+            <div className="font-sans text-[44px] leading-none font-black tracking-[-0.03em] text-white sm:text-[50px]">
               JUST<span className="text-[#C9A227]">US</span>
             </div>
             <div className="mt-0.5 self-end pr-0.5 text-[10px] font-extrabold tracking-[0.42em] text-[#C9A227]">
@@ -66,16 +66,16 @@ export const SuggestHoldSheetPaper: React.FC<SuggestHoldSheetPaperProps> = ({
             </div>
           </div>
 
-          <h2 className="mt-2 text-[17px] font-extrabold tracking-[0.02em] text-black uppercase sm:text-[19px]">
+          <h2 className="mt-2 text-[17px] font-extrabold tracking-[0.02em] text-white uppercase sm:text-[19px]">
             JUSTUS STEAK HOUSE CIBUBUR
           </h2>
-          <h3 className="mt-0.5 text-[17px] font-extrabold tracking-[0.02em] text-black uppercase sm:text-[19px]">
+          <h3 className="mt-0.5 text-[17px] font-extrabold tracking-[0.02em] text-white uppercase sm:text-[19px]">
             SUGGEST - HOLD / LIMIT - SOLD OUT
           </h3>
         </div>
 
         {/* Date Bar */}
-        <div className="border-b border-black bg-[#EEEEEE] px-3 py-2.5 text-center">
+        <div className="border-b border-[#0A2A6B] bg-[#EAF0FF] px-3 py-2.5 text-center">
           <div className="mt-0.5 flex flex-col items-center gap-1">
             <input
               type="date"
@@ -84,9 +84,9 @@ export const SuggestHoldSheetPaper: React.FC<SuggestHoldSheetPaperProps> = ({
               onChange={(e) => {
                 if (e.target.value) onSwitchIsoDate(e.target.value);
               }}
-              className="no-print rounded border border-neutral-300 bg-white px-2.5 py-1 font-mono text-xs font-bold text-black tabular-nums outline-none focus:border-[#8F6D0F]"
+              className="no-print rounded border border-[#2563EB] bg-white px-2.5 py-1 font-mono text-xs font-bold text-[#0A2A6B] tabular-nums outline-none focus:border-[#0A2A6B]"
             />
-            <div className="text-[15px] font-extrabold text-black sm:text-[16px]">
+            <div className="text-[15px] font-extrabold text-[#0A2A6B] sm:text-[16px]">
               {displayDateId}
             </div>
           </div>
@@ -112,22 +112,22 @@ export const SuggestHoldSheetPaper: React.FC<SuggestHoldSheetPaperProps> = ({
 
                 return (
                   <React.Fragment key={section.key}>
-                    <tr className="bg-[#808080]">
+                    <tr className="bg-[#0A2A6B]">
                       <td
                         colSpan={3}
-                        className="border border-black px-2 py-2.5 text-center text-[18px] font-black tracking-[0.04em] text-black uppercase sm:text-[20px]"
+                        className="border border-[#0A2A6B] px-2 py-2.5 text-center text-[18px] font-black tracking-[0.04em] text-white uppercase sm:text-[20px]"
                       >
                         {section.title}
                       </td>
                     </tr>
-                    <tr className="bg-white">
-                      <th className="border border-black px-1 py-2 text-center text-[12px] font-extrabold text-black">
+                    <tr className="bg-[#EAF0FF]">
+                      <th className="border border-[#0A2A6B] px-1 py-2 text-center text-[12px] font-extrabold text-[#0A2A6B]">
                         NO
                       </th>
-                      <th className="border border-black px-2 py-2 text-center text-[12px] font-extrabold text-black">
+                      <th className="border border-[#0A2A6B] px-2 py-2 text-center text-[12px] font-extrabold text-[#0A2A6B]">
                         ITEM / MENU
                       </th>
-                      <th className="no-print border border-black px-1 py-2 text-center text-[12px] font-extrabold text-black">
+                      <th className="no-print border border-[#0A2A6B] px-1 py-2 text-center text-[12px] font-extrabold text-[#0A2A6B]">
                         AKSI
                       </th>
                     </tr>
@@ -136,7 +136,7 @@ export const SuggestHoldSheetPaper: React.FC<SuggestHoldSheetPaperProps> = ({
                       <tr>
                         <td
                           colSpan={3}
-                          className="border border-black px-4 py-4 text-center text-xs font-medium text-neutral-500"
+                          className="border border-[#0A2A6B] px-4 py-4 text-center text-xs font-medium text-[#1E4ED8]/75"
                         >
                           {normalizedQuery
                             ? `Tidak ada item cocok dengan "${searchQuery}" di ${section.title}.`
@@ -147,12 +147,12 @@ export const SuggestHoldSheetPaper: React.FC<SuggestHoldSheetPaperProps> = ({
                       indexedRows.map(({ item, idx }) => (
                         <tr
                           key={`${section.key}-${idx}`}
-                          className="bg-white hover:bg-[#FAF9F5]"
+                          className="bg-white hover:bg-[#EAF0FF]/45"
                         >
-                          <td className="border border-black px-1 py-1.5 text-center font-mono text-[13px] font-bold text-black tabular-nums">
+                          <td className="border border-[#0A2A6B] px-1 py-1.5 text-center font-mono text-[13px] font-bold text-[#0A2A6B] tabular-nums">
                             {idx + 1}
                           </td>
-                          <td className="border border-black p-1 align-middle">
+                          <td className="border border-[#0A2A6B] p-1 align-middle">
                             <input
                               type="text"
                               aria-label={`${section.title} baris ${idx + 1}`}
@@ -162,15 +162,15 @@ export const SuggestHoldSheetPaper: React.FC<SuggestHoldSheetPaperProps> = ({
                               onChange={(e) =>
                                 onUpdateRow(section.key, idx, e.target.value)
                               }
-                              className="w-full bg-transparent px-1.5 py-1 text-[13px] font-bold text-black uppercase placeholder:text-[12px] placeholder:font-medium placeholder:normal-case placeholder:text-neutral-300 outline-none focus:bg-[#FAF7EC]"
+                              className="w-full bg-transparent px-1.5 py-1 text-[13px] font-bold text-[#0A2A6B] uppercase placeholder:text-[12px] placeholder:font-medium placeholder:normal-case placeholder:text-[#2563EB]/35 outline-none focus:bg-[#EAF0FF]"
                             />
                           </td>
-                          <td className="no-print border border-black p-1 text-center align-middle">
+                          <td className="no-print border border-[#0A2A6B] p-1 text-center align-middle">
                             <button
                               type="button"
                               aria-label={`Hapus baris ${idx + 1} di ${section.title}`}
                               onClick={() => onRemoveRow(section.key, idx)}
-                              className="inline-flex min-h-[32px] items-center justify-center gap-1 rounded border border-neutral-300 bg-white px-2.5 py-1 text-[11px] font-semibold text-neutral-700 transition-colors hover:border-red-300 hover:bg-red-50 hover:text-red-700 whitespace-nowrap"
+                              className="inline-flex min-h-[32px] items-center justify-center gap-1 rounded border border-[#2563EB]/40 bg-white px-2.5 py-1 text-[11px] font-semibold text-[#0A2A6B] transition-colors hover:border-[#DC2626] hover:bg-red-50 hover:text-[#DC2626] whitespace-nowrap"
                             >
                               <Trash2 className="h-3 w-3" />
                               Hapus
@@ -180,14 +180,14 @@ export const SuggestHoldSheetPaper: React.FC<SuggestHoldSheetPaperProps> = ({
                       ))
                     )}
 
-                    <tr className="no-print bg-[#F3F3F1] hover:bg-[#EAEAE6]">
-                      <td colSpan={3} className="border border-black p-0">
+                    <tr className="no-print bg-[#EAF0FF] hover:bg-[#DBE6FF]">
+                      <td colSpan={3} className="border border-[#0A2A6B] p-0">
                         <button
                           type="button"
                           onClick={() => onAddRow(section.key)}
-                          className="flex min-h-[38px] w-full items-center justify-center gap-1.5 px-3 py-2 text-xs font-bold text-neutral-900 transition-colors"
+                          className="flex min-h-[38px] w-full items-center justify-center gap-1.5 px-3 py-2 text-xs font-bold text-[#0A2A6B] transition-colors"
                         >
-                          <Plus className="h-3.5 w-3.5 text-[#8F6D0F]" />
+                          <Plus className="h-3.5 w-3.5 text-[#1E4ED8]" />
                           {section.addLabel}
                         </button>
                       </td>
@@ -199,20 +199,20 @@ export const SuggestHoldSheetPaper: React.FC<SuggestHoldSheetPaperProps> = ({
           </table>
         </div>
 
-        {/* Gray Footer Date Bar */}
-        <div className="border-t-2 border-black bg-[#D3D3D3] px-3 py-3 text-center">
+        {/* Navy Footer Date Bar */}
+        <div className="border-t-2 border-[#0A2A6B] bg-[#0A2A6B] px-3 py-3 text-center text-white">
           <input
             type="text"
             aria-label="Tanggal Footer"
             value={displayDateId}
             onChange={(e) => onUpdateDateLabel(e.target.value)}
-            className="w-full max-w-[420px] bg-transparent text-center text-[16px] font-black text-black outline-none focus:bg-white/70 sm:text-[18px]"
+            className="w-full max-w-[420px] bg-transparent text-center text-[16px] font-black text-white outline-none focus:bg-white/15 sm:text-[18px]"
           />
         </div>
 
         {/* Screen-only Daily Info Note */}
-        <div className="no-print border-t border-neutral-200 bg-[#FAF9F6] px-4 py-2.5 text-center text-xs text-neutral-600">
-          Template draft kosong · Klik kolom <strong className="font-semibold text-neutral-900">ITEM / MENU</strong> untuk isi · Info harian per tanggal (tidak terbawa dari sisa kemarin)
+        <div className="no-print border-t border-[#2563EB]/25 bg-[#EAF0FF]/70 px-4 py-2.5 text-center text-xs text-[#0A2A6B]/80">
+          Template draft kosong · Klik kolom <strong className="font-semibold text-[#0A2A6B]">ITEM / MENU</strong> untuk isi · Info harian per tanggal (tidak terbawa dari sisa kemarin)
         </div>
       </div>
     </div>
