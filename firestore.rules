@@ -1,0 +1,419 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // 1. Global Safety Net (Default-Deny Catch-All)
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // 2. Primitives & Identity Helpers
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isAdmin() {
+      return isVerifiedUser() && (
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid)) ||
+        request.auth.token.email == 'workingeveryday93@gmail.com'
+      );
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidIsoDate(val) {
+      return val is string && val.size() == 10 && val.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$');
+    }
+
+    // 3. Parent Sheet Master Gate Helpers
+    function canReadSheet(sheetId) {
+      return isSignedIn()
+        && exists(/databases/$(database)/documents/dailySheets/$(sheetId))
+        && (
+          isAdmin() ||
+          get(/databases/$(database)/documents/dailySheets/$(sheetId)).data.ownerId == request.auth.uid
+        );
+    }
+
+    function canWriteSheetChild(sheetId, childOwnerId) {
+      return isVerifiedUser()
+        && existsAfter(/databases/$(database)/documents/dailySheets/$(sheetId))
+        && (
+          isAdmin() || (
+            getAfter(/databases/$(database)/documents/dailySheets/$(sheetId)).data.ownerId == request.auth.uid &&
+            childOwnerId == request.auth.uid &&
+            getAfter(/databases/$(database)/documents/dailySheets/$(sheetId)).data.status != 'finalized'
+          )
+        );
+    }
+
+    function canDeleteSheetChild(sheetId) {
+      return isVerifiedUser()
+        && exists(/databases/$(database)/documents/dailySheets/$(sheetId))
+        && (
+          isAdmin() || (
+            get(/databases/$(database)/documents/dailySheets/$(sheetId)).data.ownerId == request.auth.uid &&
+            get(/databases/$(database)/documents/dailySheets/$(sheetId)).data.status != 'finalized'
+          )
+        );
+    }
+
+    // 4. Entity Validation Blueprints (Synchronized with firebase-blueprint.json)
+    function isValidUserProfile(data) {
+      return data.keys().hasAll(['uid', 'displayName', 'role', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'displayName', 'role', 'createdAt', 'updatedAt'])
+        && isValidId(data.uid)
+        && data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 100
+        && data.role in ['staff', 'manager', 'admin']
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidUserPrivateInfo(data) {
+      return data.keys().hasAll(['uid', 'email', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'email', 'updatedAt'])
+        && isValidId(data.uid)
+        && data.email is string && data.email.size() >= 3 && data.email.size() <= 160
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidAdminMarker(data) {
+      return data.keys().hasAll(['uid', 'grantedBy', 'createdAt'])
+        && data.keys().hasOnly(['uid', 'grantedBy', 'createdAt'])
+        && isValidId(data.uid)
+        && isValidId(data.grantedBy)
+        && data.createdAt is timestamp;
+    }
+
+    function isValidDailySheet(data) {
+      return data.keys().hasAll(['ownerId', 'isoDate', 'dateLabel', 'outletName', 'status', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['ownerId', 'isoDate', 'dateLabel', 'outletName', 'status', 'createdAt', 'updatedAt'])
+        && isValidId(data.ownerId)
+        && isValidIsoDate(data.isoDate)
+        && data.dateLabel is string && data.dateLabel.size() >= 1 && data.dateLabel.size() <= 80
+        && data.outletName is string && data.outletName.size() >= 1 && data.outletName.size() <= 80
+        && data.status in ['draft', 'finalized']
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidRosterRowDoc(data) {
+      return data.keys().hasAll(['ownerId', 'sortOrder', 'type', 'position', 'staffName', 'shiftCode', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['ownerId', 'sortOrder', 'type', 'position', 'staffName', 'shiftCode', 'createdAt', 'updatedAt'])
+        && isValidId(data.ownerId)
+        && data.sortOrder is int && data.sortOrder >= 0 && data.sortOrder <= 1000
+        && data.type in ['role', 'section', 'empty']
+        && data.position is string && data.position.size() <= 80
+        && data.staffName is string && data.staffName.size() <= 80
+        && data.shiftCode is string && data.shiftCode.size() <= 20
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidCommodityEntryDoc(data) {
+      return data.keys().hasAll(['ownerId', 'itemKey', 'qty', 'r', 'f', 't', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['ownerId', 'itemKey', 'qty', 'r', 'f', 't', 'createdAt', 'updatedAt'])
+        && isValidId(data.ownerId)
+        && data.itemKey is string && data.itemKey.size() >= 1 && data.itemKey.size() <= 100
+        && data.qty is string && data.qty.size() <= 24
+        && data.r is string && data.r.size() <= 24
+        && data.f is string && data.f.size() <= 24
+        && data.t is string && data.t.size() <= 24
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidGuestSupplyEntryDoc(data) {
+      return data.keys().hasAll(['ownerId', 'itemKey', 'awal', 'add', 'sisa', 'out', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['ownerId', 'itemKey', 'awal', 'add', 'sisa', 'out', 'createdAt', 'updatedAt'])
+        && isValidId(data.ownerId)
+        && data.itemKey is string && data.itemKey.size() >= 1 && data.itemKey.size() <= 100
+        && data.awal is string && data.awal.size() <= 24
+        && data.add is string && data.add.size() <= 24
+        && data.sisa is string && data.sisa.size() <= 24
+        && data.out is string && data.out.size() <= 24
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidMenuStatusEntryDoc(data) {
+      return data.keys().hasAll(['ownerId', 'category', 'sortOrder', 'itemName', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['ownerId', 'category', 'sortOrder', 'itemName', 'createdAt', 'updatedAt'])
+        && isValidId(data.ownerId)
+        && data.category in ['SUGGEST', 'HOLD', 'SOLD']
+        && data.sortOrder is int && data.sortOrder >= 0 && data.sortOrder <= 500
+        && data.itemName is string && data.itemName.size() <= 120
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidBreakEntryDoc(data) {
+      return data.keys().hasAll(['ownerId', 'breakGroup', 'sortOrder', 'staffName', 'shiftCode', 'timeOut', 'timeIn', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['ownerId', 'breakGroup', 'sortOrder', 'staffName', 'shiftCode', 'timeOut', 'timeIn', 'createdAt', 'updatedAt'])
+        && isValidId(data.ownerId)
+        && data.breakGroup in ['BREAK 1', 'BREAK 2', 'BREAK 3', 'BREAK 4']
+        && data.sortOrder is int && data.sortOrder >= 0 && data.sortOrder <= 100
+        && data.staffName is string && data.staffName.size() <= 80
+        && data.shiftCode is string && data.shiftCode.size() <= 20
+        && data.timeOut is string && data.timeOut.size() <= 10
+        && data.timeIn is string && data.timeIn.size() <= 10
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    // 5. Users & Isolated PII Rules
+    match /users/{userId} {
+      allow get: if isValidId(userId) && (isOwner(userId) || isAdmin());
+      allow list: if isSignedIn() && (isAdmin() || resource.data.uid == request.auth.uid);
+
+      allow create: if isVerifiedUser()
+        && isValidId(userId)
+        && isValidUserProfile(incoming())
+        && incoming().uid == userId
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && (isAdmin() || (isOwner(userId) && incoming().role == 'staff'));
+
+      allow update: if isValidUserProfile(incoming())
+        && isVerifiedUser()
+        && isValidId(userId)
+        && incoming().uid == existing().uid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          (isAdmin() && incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'role', 'updatedAt'])) ||
+          (isOwner(userId) && incoming().role == existing().role && incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'updatedAt']))
+        );
+
+      allow delete: if isValidId(userId) && isAdmin();
+
+      match /private/{docId} {
+        allow get: if isValidId(userId) && docId == 'info' && (isOwner(userId) || isAdmin());
+        allow list: if isSignedIn() && (isAdmin() || resource.data.uid == request.auth.uid);
+
+        allow create: if isVerifiedUser()
+          && isValidId(userId)
+          && docId == 'info'
+          && isValidUserPrivateInfo(incoming())
+          && incoming().uid == userId
+          && incoming().updatedAt == request.time
+          && (isOwner(userId) || isAdmin());
+
+        allow update: if isValidUserPrivateInfo(incoming())
+          && isVerifiedUser()
+          && isValidId(userId)
+          && docId == 'info'
+          && incoming().uid == existing().uid
+          && incoming().updatedAt == request.time
+          && (isOwner(userId) || isAdmin())
+          && incoming().diff(existing()).affectedKeys().hasOnly(['email', 'updatedAt']);
+
+        allow delete: if isValidId(userId) && docId == 'info' && isAdmin();
+      }
+    }
+
+    // 6. Admins Collection Rules
+    match /admins/{userId} {
+      allow get: if isValidId(userId) && (isOwner(userId) || isAdmin());
+      allow list: if isAdmin();
+
+      allow create: if isAdmin()
+        && isValidId(userId)
+        && isValidAdminMarker(incoming())
+        && incoming().uid == userId
+        && incoming().grantedBy == request.auth.uid
+        && incoming().createdAt == request.time;
+
+      allow update: if false;
+      allow delete: if isAdmin() && isValidId(userId);
+    }
+
+    // 7. Daily Operational Sheets & Subcollections
+    match /dailySheets/{sheetId} {
+      allow get: if isValidId(sheetId) && isSignedIn() && (isAdmin() || existing().ownerId == request.auth.uid);
+      allow list: if isSignedIn() && (isAdmin() || resource.data.ownerId == request.auth.uid);
+
+      allow create: if isVerifiedUser()
+        && isValidId(sheetId)
+        && isValidDailySheet(incoming())
+        && (isAdmin() || incoming().ownerId == request.auth.uid)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isValidDailySheet(incoming())
+        && isVerifiedUser()
+        && isValidId(sheetId)
+        && incoming().ownerId == existing().ownerId
+        && incoming().isoDate == existing().isoDate
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          // Tier 1: Admin override (can edit metadata or reopen finalized sheets)
+          (isAdmin() && incoming().diff(existing()).affectedKeys().hasOnly(['dateLabel', 'outletName', 'status', 'updatedAt'])) ||
+          // Tier 2: Owner editing draft sheet header
+          (existing().ownerId == request.auth.uid && existing().status != 'finalized' && incoming().status == existing().status && incoming().diff(existing()).affectedKeys().hasOnly(['dateLabel', 'outletName', 'updatedAt'])) ||
+          // Tier 2: Owner finalizing draft sheet (Terminal State Lock transition)
+          (existing().ownerId == request.auth.uid && existing().status == 'draft' && incoming().status == 'finalized' && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt']))
+        );
+
+      allow delete: if isVerifiedUser()
+        && isValidId(sheetId)
+        && (isAdmin() || (existing().ownerId == request.auth.uid && existing().status != 'finalized'));
+
+      // 7a. Man Power Roster Rows Subcollection
+      match /rosterRows/{rowId} {
+        allow get: if isValidId(sheetId) && isValidId(rowId) && canReadSheet(sheetId);
+        allow list: if isValidId(sheetId) && canReadSheet(sheetId) && (isAdmin() || resource.data.ownerId == request.auth.uid);
+
+        allow create: if isVerifiedUser()
+          && isValidId(sheetId)
+          && isValidId(rowId)
+          && isValidRosterRowDoc(incoming())
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time
+          && canWriteSheetChild(sheetId, incoming().ownerId);
+
+        allow update: if isValidRosterRowDoc(incoming())
+          && isVerifiedUser()
+          && isValidId(sheetId)
+          && isValidId(rowId)
+          && incoming().ownerId == existing().ownerId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && canWriteSheetChild(sheetId, existing().ownerId)
+          && (
+            // Action: Edit row cell fields
+            incoming().diff(existing()).affectedKeys().hasOnly(['position', 'staffName', 'shiftCode', 'updatedAt']) ||
+            // Action: Reorder / change row type
+            incoming().diff(existing()).affectedKeys().hasOnly(['sortOrder', 'type', 'position', 'staffName', 'shiftCode', 'updatedAt'])
+          );
+
+        allow delete: if isValidId(sheetId) && isValidId(rowId) && canDeleteSheetChild(sheetId);
+      }
+
+      // 7b. Commodity Entries Subcollection
+      match /commodityEntries/{entryId} {
+        allow get: if isValidId(sheetId) && isValidId(entryId) && canReadSheet(sheetId);
+        allow list: if isValidId(sheetId) && canReadSheet(sheetId) && (isAdmin() || resource.data.ownerId == request.auth.uid);
+
+        allow create: if isVerifiedUser()
+          && isValidId(sheetId)
+          && isValidId(entryId)
+          && isValidCommodityEntryDoc(incoming())
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time
+          && canWriteSheetChild(sheetId, incoming().ownerId);
+
+        allow update: if isValidCommodityEntryDoc(incoming())
+          && isVerifiedUser()
+          && isValidId(sheetId)
+          && isValidId(entryId)
+          && incoming().ownerId == existing().ownerId
+          && incoming().itemKey == existing().itemKey
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && canWriteSheetChild(sheetId, existing().ownerId)
+          && incoming().diff(existing()).affectedKeys().hasOnly(['qty', 'r', 'f', 't', 'updatedAt']);
+
+        allow delete: if isValidId(sheetId) && isValidId(entryId) && canDeleteSheetChild(sheetId);
+      }
+
+      // 7c. Guest Supply & Stock Harian Entries Subcollection
+      match /guestSupplyEntries/{entryId} {
+        allow get: if isValidId(sheetId) && isValidId(entryId) && canReadSheet(sheetId);
+        allow list: if isValidId(sheetId) && canReadSheet(sheetId) && (isAdmin() || resource.data.ownerId == request.auth.uid);
+
+        allow create: if isVerifiedUser()
+          && isValidId(sheetId)
+          && isValidId(entryId)
+          && isValidGuestSupplyEntryDoc(incoming())
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time
+          && canWriteSheetChild(sheetId, incoming().ownerId);
+
+        allow update: if isValidGuestSupplyEntryDoc(incoming())
+          && isVerifiedUser()
+          && isValidId(sheetId)
+          && isValidId(entryId)
+          && incoming().ownerId == existing().ownerId
+          && incoming().itemKey == existing().itemKey
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && canWriteSheetChild(sheetId, existing().ownerId)
+          && incoming().diff(existing()).affectedKeys().hasOnly(['awal', 'add', 'sisa', 'out', 'updatedAt']);
+
+        allow delete: if isValidId(sheetId) && isValidId(entryId) && canDeleteSheetChild(sheetId);
+      }
+
+      // 7d. Suggest / Hold / Sold Out Menu Status Entries Subcollection
+      match /menuStatusEntries/{entryId} {
+        allow get: if isValidId(sheetId) && isValidId(entryId) && canReadSheet(sheetId);
+        allow list: if isValidId(sheetId) && canReadSheet(sheetId) && (isAdmin() || resource.data.ownerId == request.auth.uid);
+
+        allow create: if isVerifiedUser()
+          && isValidId(sheetId)
+          && isValidId(entryId)
+          && isValidMenuStatusEntryDoc(incoming())
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time
+          && canWriteSheetChild(sheetId, incoming().ownerId);
+
+        allow update: if isValidMenuStatusEntryDoc(incoming())
+          && isVerifiedUser()
+          && isValidId(sheetId)
+          && isValidId(entryId)
+          && incoming().ownerId == existing().ownerId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && canWriteSheetChild(sheetId, existing().ownerId)
+          && incoming().diff(existing()).affectedKeys().hasOnly(['category', 'sortOrder', 'itemName', 'updatedAt']);
+
+        allow delete: if isValidId(sheetId) && isValidId(entryId) && canDeleteSheetChild(sheetId);
+      }
+
+      // 7e. Skema Break Schedule Entries Subcollection
+      match /breakEntries/{entryId} {
+        allow get: if isValidId(sheetId) && isValidId(entryId) && canReadSheet(sheetId);
+        allow list: if isValidId(sheetId) && canReadSheet(sheetId) && (isAdmin() || resource.data.ownerId == request.auth.uid);
+
+        allow create: if isVerifiedUser()
+          && isValidId(sheetId)
+          && isValidId(entryId)
+          && isValidBreakEntryDoc(incoming())
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time
+          && canWriteSheetChild(sheetId, incoming().ownerId);
+
+        allow update: if isValidBreakEntryDoc(incoming())
+          && isVerifiedUser()
+          && isValidId(sheetId)
+          && isValidId(entryId)
+          && incoming().ownerId == existing().ownerId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && canWriteSheetChild(sheetId, existing().ownerId)
+          && incoming().diff(existing()).affectedKeys().hasOnly(['breakGroup', 'sortOrder', 'staffName', 'shiftCode', 'timeOut', 'timeIn', 'updatedAt']);
+
+        allow delete: if isValidId(sheetId) && isValidId(entryId) && canDeleteSheetChild(sheetId);
+      }
+    }
+  }
+}

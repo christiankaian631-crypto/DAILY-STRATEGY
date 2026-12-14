@@ -1,0 +1,6 @@
+{
+  "name": "JUSTUS - Man Power Strategy",
+  "description": "Man Power Strategy & daily shift roster sheet for Justus Steak House Cibubur with inline editing, shift overview, saved dates, and print-ready PDF export.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,394 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated outlet staff or manager profile metadata (non-PII fields only).",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "role": {
+          "type": "string",
+          "enum": ["staff", "manager", "admin"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "displayName", "role", "createdAt", "updatedAt"]
+    },
+    "UserPrivateInfo": {
+      "title": "UserPrivateInfo",
+      "description": "Isolated PII document storing user email under users/{userId}/private/info.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 3,
+          "maxLength": 160
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "updatedAt"]
+    },
+    "AdminMarker": {
+      "title": "AdminMarker",
+      "description": "RBAC admin marker document stored at admins/{userId}.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "grantedBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "grantedBy", "createdAt"]
+    },
+    "DailySheet": {
+      "title": "DailySheet",
+      "description": "Daily operational sheet header for Man Power, Commodity, and Guest Supply.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "isoDate": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "dateLabel": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "outletName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "status": {
+          "type": "string",
+          "enum": ["draft", "finalized"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "isoDate", "dateLabel", "outletName", "status", "createdAt", "updatedAt"]
+    },
+    "RosterRowDoc": {
+      "title": "RosterRowDoc",
+      "description": "Single Man Power roster row belonging to a parent DailySheet.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "sortOrder": {
+          "type": "integer"
+        },
+        "type": {
+          "type": "string",
+          "enum": ["role", "section", "empty"]
+        },
+        "position": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 80
+        },
+        "staffName": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 80
+        },
+        "shiftCode": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 20
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "sortOrder", "type", "position", "staffName", "shiftCode", "createdAt", "updatedAt"]
+    },
+    "CommodityEntryDoc": {
+      "title": "CommodityEntryDoc",
+      "description": "Commodity item stock entry belonging to a parent DailySheet.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "itemKey": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "qty": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 24
+        },
+        "r": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 24
+        },
+        "f": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 24
+        },
+        "t": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 24
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "itemKey", "qty", "r", "f", "t", "createdAt", "updatedAt"]
+    },
+    "GuestSupplyEntryDoc": {
+      "title": "GuestSupplyEntryDoc",
+      "description": "Guest supply & daily stock entry (AWAL, ADD, SISA, OUT) belonging to a parent DailySheet.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "itemKey": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "awal": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 24
+        },
+        "add": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 24
+        },
+        "sisa": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 24
+        },
+        "out": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 24
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "itemKey", "awal", "add", "sisa", "out", "createdAt", "updatedAt"]
+    },
+    "MenuStatusEntryDoc": {
+      "title": "MenuStatusEntryDoc",
+      "description": "Suggest, Hold / Limit, or Sold Out menu item row belonging to a parent DailySheet.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "category": {
+          "type": "string",
+          "enum": ["SUGGEST", "HOLD", "SOLD"]
+        },
+        "sortOrder": {
+          "type": "integer"
+        },
+        "itemName": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 120
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "category", "sortOrder", "itemName", "createdAt", "updatedAt"]
+    },
+    "BreakEntryDoc": {
+      "title": "BreakEntryDoc",
+      "description": "Skema Break schedule row belonging to a parent DailySheet.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "breakGroup": {
+          "type": "string",
+          "enum": ["BREAK 1", "BREAK 2", "BREAK 3", "BREAK 4"]
+        },
+        "sortOrder": {
+          "type": "integer"
+        },
+        "staffName": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 80
+        },
+        "shiftCode": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 20
+        },
+        "timeOut": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 10
+        },
+        "timeIn": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 10
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "breakGroup",
+        "sortOrder",
+        "staffName",
+        "shiftCode",
+        "timeOut",
+        "timeIn",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "User profile metadata keyed by Firebase Auth UID."
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/UserPrivateInfo" },
+      "description": "Private PII subcollection (e.g., info document containing verified email)."
+    },
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminMarker" },
+      "description": "Trusted admin role assignment documents."
+    },
+    "/dailySheets/{sheetId}": {
+      "schema": { "$ref": "#/entities/DailySheet" },
+      "description": "Outlet daily operation sheet headers partitioned by ownerId and isoDate."
+    },
+    "/dailySheets/{sheetId}/rosterRows/{rowId}": {
+      "schema": { "$ref": "#/entities/RosterRowDoc" },
+      "description": "Subcollection of ordered Man Power roster rows for a DailySheet."
+    },
+    "/dailySheets/{sheetId}/commodityEntries/{entryId}": {
+      "schema": { "$ref": "#/entities/CommodityEntryDoc" },
+      "description": "Subcollection of Commodity QTY/R/F/T item entries for a DailySheet."
+    },
+    "/dailySheets/{sheetId}/guestSupplyEntries/{entryId}": {
+      "schema": { "$ref": "#/entities/GuestSupplyEntryDoc" },
+      "description": "Subcollection of Guest Supply & Stock Harian item entries for a DailySheet."
+    },
+    "/dailySheets/{sheetId}/menuStatusEntries/{entryId}": {
+      "schema": { "$ref": "#/entities/MenuStatusEntryDoc" },
+      "description": "Subcollection of Suggest, Hold / Limit, and Sold Out menu items for a DailySheet."
+    },
+    "/dailySheets/{sheetId}/breakEntries/{entryId}": {
+      "schema": { "$ref": "#/entities/BreakEntryDoc" },
+      "description": "Subcollection of Skema Break schedule entries for a DailySheet."
+    }
+  }
+}
